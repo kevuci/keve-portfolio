@@ -9,15 +9,11 @@ const frameBottom = F.top + F.width / 1.05
 
 const chipPos = [
   { left: '64%', top: '3.5%' },
-  { left: '0%', top: '34%' },
-  { left: '4%', top: '68%' },
-  { right: '0%', top: '54%' },
+  { left: '0%', top: '26%' },
+  { right: '0%', top: '42%' },
+  { left: '3%', top: '58%' },
+  { right: '1%', top: '68%' },
 ]
-
-const cursorPath = {
-  left: ['60%', '78%', '46%', '22%', '60%'],
-  top: ['34%', '58%', '72%', '40%', '34%'],
-}
 
 function useCount(to: number, run: boolean, delay: number) {
   const [v, setV] = useState(0)
@@ -127,29 +123,6 @@ export function HeroCanvas({ ready }: { ready: boolean }) {
           </motion.div>
         ))}
 
-        {/* a collaborator's cursor wandering over the canvas */}
-        {ready && (
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute z-10"
-            initial={{ opacity: 0, left: cursorPath.left[0], top: cursorPath.top[0] }}
-            animate={
-              reduced
-                ? { opacity: 1 }
-                : { opacity: 1, left: cursorPath.left, top: cursorPath.top }
-            }
-            transition={{
-              opacity: { delay: 2.4, duration: 0.4 },
-              left: { delay: 2.4, duration: 16, repeat: Infinity, ease: 'easeInOut' },
-              top: { delay: 2.4, duration: 16, repeat: Infinity, ease: 'easeInOut' },
-            }}
-          >
-            <svg width="22" height="24" viewBox="0 0 22 24" className="drop-shadow-sm">
-              <path d="M3 2 L3 19 L8 14.5 L11.5 21.5 L14.5 20 L11 13 L18 13 Z" fill="var(--accent)" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" />
-            </svg>
-            <span className="absolute left-[15px] top-[19px] rounded-[6px] rounded-tl-none bg-accent px-2 py-0.5 text-[12px] font-bold text-white">Keve</span>
-          </motion.div>
-        )}
       </div>
     </figure>
   )
