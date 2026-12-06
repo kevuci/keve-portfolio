@@ -85,6 +85,7 @@ export function HeroCanvas({ ready }: { ready: boolean }) {
             <picture>
               <source srcSet="./keve.webp" type="image/webp" />
               <img
+                draggable={false}
                 src="./keve.jpg"
                 alt={t.hero.photoAlt}
                 width={480}

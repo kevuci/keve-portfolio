@@ -95,6 +95,7 @@ export function Nav() {
               <picture>
                 <source srcSet="./keve.webp" type="image/webp" />
                 <img
+                  draggable={false}
                   src="./keve.jpg"
                   alt=""
                   width={80}
