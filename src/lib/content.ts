@@ -12,7 +12,7 @@ export const contact = {
 }
 
 const en = {
-  meta: { title: 'Keve Tóth – Frontend developer & peer mentor' },
+  meta: { title: 'Keve Máté Tóth – Frontend developer & peer mentor' },
   nav: {
     about: 'About',
     experience: 'Experience',
@@ -28,7 +28,7 @@ const en = {
   preloader: 'Loading',
   hero: {
     hello: 'Hi, my name is',
-    name: ['Keve', 'Tóth'],
+    name: ['Keve', 'Máté', 'Tóth'],
     roles: ['Frontend developer', 'Peer mentor', 'Customer experience pro', 'Computer science student'],
     intro:
       'I build clean, responsive interfaces with React, TypeScript and Tailwind. For 4+ years I have also helped Magyar Telekom customers solve real problems, while training the colleagues who join the team.',
@@ -42,7 +42,7 @@ const en = {
     ],
     chips: ['React', 'TypeScript', 'Tailwind', 'Mentor'],
     scroll: 'Scroll',
-    photoAlt: 'Portrait of Keve Tóth',
+    photoAlt: 'Portrait of Keve Máté Tóth',
     mapLabel: 'My portrait as a selected frame on a design canvas.',
   },
   about: {
@@ -214,7 +214,7 @@ const hu: Dict = {
   preloader: 'Betöltés',
   hero: {
     hello: 'Szia, a nevem',
-    name: ['Tóth', 'Keve'],
+    name: ['Tóth', 'Keve', 'Máté'],
     roles: ['Frontend fejlesztő', 'Mentor', 'Ügyfélélmény-szakértő', 'Informatikus hallgató'],
     intro:
       'Letisztult, reszponzív felületeket építek React, TypeScript és Tailwind segítségével. Emellett több mint 4 éve segítek a Magyar Telekom ügyfeleinek valódi problémákat megoldani, és betanítom a csapatba érkező új kollégákat.',
@@ -228,7 +228,7 @@ const hu: Dict = {
     ],
     chips: ['React', 'TypeScript', 'Tailwind', 'Mentor'],
     scroll: 'Görgess',
-    photoAlt: 'Tóth Keve portréja',
+    photoAlt: 'Tóth Keve Máté portréja',
     mapLabel: 'A portrém kijelölt keretként egy tervezővásznon.',
   },
   about: {

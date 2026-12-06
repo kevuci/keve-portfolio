@@ -157,7 +157,7 @@ export function Contact() {
       {/* oversized wordmark */}
       <div aria-hidden className="wrap mt-24 overflow-hidden">
         <motion.p
-          className="select-none whitespace-nowrap text-center text-[clamp(64px,15.5vw,210px)] font-extrabold leading-[0.85] tracking-[-0.055em] text-transparent [-webkit-text-stroke:1px_var(--band-muted)]"
+          className="select-none whitespace-nowrap text-center text-[clamp(40px,10.4vw,150px)] font-extrabold leading-[0.85] tracking-[-0.055em] text-transparent [-webkit-text-stroke:1px_var(--band-muted)]"
           initial={{ y: '60%', opacity: 0 }}
           whileInView={{ y: '0%', opacity: 0.55 }}
           viewport={{ once: true }}

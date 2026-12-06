@@ -46,7 +46,7 @@ export function Hero({ ready }: { ready: boolean }) {
             <motion.p {...fade(0.08)} className="mb-2 text-[18px] font-medium text-muted">
               {t.hero.hello}
             </motion.p>
-            <h1 key={lang} className="text-[clamp(60px,12.5vw,140px)] font-extrabold leading-[0.9] tracking-[-0.045em]">
+            <h1 key={lang} className="text-[clamp(56px,11.5vw,124px)] font-extrabold leading-[0.9] tracking-[-0.045em]">
               {t.hero.name.map((w, i) => (
                 <span key={w} className="block overflow-hidden pb-[0.06em]">
                   <motion.span

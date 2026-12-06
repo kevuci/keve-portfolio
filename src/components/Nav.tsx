@@ -104,7 +104,7 @@ export function Nav() {
                 />
               </picture>
             </span>
-            <span className="text-[15px] font-bold leading-tight lg:hidden xl:block">{lang === 'hu' ? 'Tóth Keve' : 'Keve Tóth'}</span>
+            <span className="text-[15px] font-bold leading-tight lg:hidden xl:block">{lang === 'hu' ? 'Tóth Keve Máté' : 'Keve Máté Tóth'}</span>
           </a>
 
           {/* desktop: a selection frame jumps to the active section */}
