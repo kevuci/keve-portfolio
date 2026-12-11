@@ -473,16 +473,16 @@ function Adrenalin({ t }: { t: SecretDict }) {
             {/* 4: the ring */}
             <motion.div className="absolute inset-x-0 bottom-0 lg:bottom-auto lg:top-0" style={{ opacity: s3, y: y3 }}>
               <span className="s-narrow text-[12px] text-white/50">{a.ring.kicker}</span>
-              <h2 className="s-display mt-2 text-[clamp(40px,6.4vw,88px)] [--w:110]">{a.ring.title}</h2>
-              <div className="mt-5 flex gap-8 sm:gap-12">
+              <h2 className="s-display mt-2 text-[clamp(38px,4.2vw,60px)] [--w:96]">{a.ring.title}</h2>
+              <div className="mt-5 flex gap-6 sm:gap-10">
                 {a.ring.stats.map((s) => (
                   <div key={s.l}>
-                    <span className="s-display block text-[clamp(64px,9vw,120px)] [--w:104]">{s.v}</span>
+                    <span className="s-display block text-[clamp(44px,5vw,76px)] [--w:100]">{s.v}</span>
                     <span className="mt-1 block text-[14px] font-semibold text-white/60">{s.l}</span>
                   </div>
                 ))}
               </div>
-              <p className="mt-5 max-w-[30rem] text-[17px] font-medium leading-relaxed text-white/75 sm:text-[19px]">{a.ring.text}</p>
+              <p className="mt-5 max-w-[30rem] text-[17px] font-medium leading-relaxed text-white/75 sm:text-[18px]">{a.ring.text}</p>
             </motion.div>
           </div>
         </div>
@@ -569,9 +569,7 @@ function Music({ t }: { t: SecretDict }) {
           viewport={{ once: true, margin: '0px 0px -12% 0px' }}
           transition={{ duration: 1, ease, delay: 0.15 }}
         >
-          {z.rainbow[0]}
-          <span className="s-rainbow font-bold">{z.rainbow[1]}</span>
-          {z.rainbow[2]}
+          {z.taste}
         </motion.p>
       </div>
 
@@ -729,7 +727,6 @@ function Gaming({ t }: { t: SecretDict }) {
   const { scrollYProgress: pp } = useScroll({ target: proofRef, offset: ['start end', 'center 55%'] })
   const tilt = useTransform(pp, [0, 1], [32, 0])
   const lift = useTransform(pp, [0, 1], [120, 0])
-  const fine = useFinePointer()
   const ps = g.playstyle
 
   return (
@@ -794,7 +791,7 @@ function Gaming({ t }: { t: SecretDict }) {
             <Kinetic text={g.champsTitle} />
           </h3>
           <p className="mt-4 text-[17px] font-medium text-white/60">
-            {g.champsSub} <span className="text-white/40">{fine ? g.hoverHint : g.touchHint}</span>
+            {g.champsSub}
           </p>
         </div>
         <div className="mt-[14svh] grid grid-cols-2 gap-x-4 gap-y-[14svh] sm:gap-x-6 lg:grid-cols-4 lg:gap-y-0">
@@ -818,15 +815,6 @@ function Gaming({ t }: { t: SecretDict }) {
               <TraitRow key={tr.k} trait={tr} index={i} />
             ))}
           </div>
-          <motion.p
-            className="mt-10 max-w-[40rem] text-[18px] font-semibold leading-relaxed text-white/70 sm:text-[21px]"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
-            transition={{ duration: 0.9, ease }}
-          >
-            {ps.outro}
-          </motion.p>
         </div>
         <p className="mt-20 max-w-[60rem] text-[11px] leading-relaxed text-white/30">{t.riot}</p>
       </div>
@@ -911,7 +899,7 @@ function TeamGroup({ group, index }: { group: Gaming['team']['groups'][number]; 
 function TraitRow({ trait, index }: { trait: Gaming['playstyle']['traits'][number]; index: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 95%', 'start 55%'] })
-  const w = useTransform(scrollYProgress, [0, 1], [58, 122])
+  const w = useTransform(scrollYProgress, [0, 1], [58, 104])
   const wVar = useMotionTemplate`${w}`
   const x = useTransform(scrollYProgress, [0, 1], ['-8%', '0%'])
   const fade = useTransform(scrollYProgress, [0, 0.6], [0, 1])
@@ -921,7 +909,7 @@ function TraitRow({ trait, index }: { trait: Gaming['playstyle']['traits'][numbe
       <motion.span aria-hidden className="absolute inset-x-0 top-0 h-px origin-left bg-white" style={{ scaleX: scrollYProgress }} />
       <div className="flex min-w-0 items-baseline gap-4">
         <span className="s-narrow text-[12px] text-white/40">{String(index + 1).padStart(2, '0')}</span>
-        <motion.span className="s-display block text-[clamp(44px,6.6vw,108px)]" style={{ '--w': wVar, x } as unknown as CSSProperties}>
+        <motion.span className="s-display block text-[clamp(36px,4.6vw,76px)]" style={{ '--w': wVar, x } as unknown as CSSProperties}>
           {trait.k}
         </motion.span>
       </div>

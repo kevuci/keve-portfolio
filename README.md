@@ -53,7 +53,7 @@ Három módon nyílik meg, és ilyenkor az egész oldal kártyaként átfordul:
 Átfordulás után a tartalom elmosva látszik, amíg a látogató be nem írja a kódot: `222`.
 Entert nyomni nem kell, a harmadik számjegy után magától elfogadja. A kód a böngészőben fut, ezért ez játékos zár, nem valódi védelem.
 
-Visszafelé a „Vissza az emberhez” gomb, az Esc vagy a böngésző Vissza gombja fordítja vissza.
+Visszafelé a „Vissza a portfólióhoz” gomb, az Esc vagy a böngésző Vissza gombja fordítja vissza.
 A hátoldal külön fájlba töltődik, csak akkor, ha valaki megnyitja, így a főoldalt nem lassítja.
 
 - **Szövegek (HU és EN):** `src/secret/content.ts`
