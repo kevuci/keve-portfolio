@@ -43,3 +43,18 @@ export function scrollToId(id: string) {
     /* sandboxed frames may refuse */
   }
 }
+
+/** Jumps to a position at once (no smooth scroll), after the page height has changed. */
+export function jumpTo(y: number) {
+  if (lenis) {
+    lenis.resize()
+    lenis.scrollTo(y, { immediate: true, force: true })
+  }
+  window.scrollTo(0, y)
+}
+
+/** Smooth-scrolls to an element without touching the address bar. */
+export function scrollToElement(el: HTMLElement, offset = 0) {
+  if (lenis) lenis.scrollTo(el, { duration: 1.4, offset })
+  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+}

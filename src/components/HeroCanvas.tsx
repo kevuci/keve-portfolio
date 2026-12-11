@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
-import { animate, motion, useReducedMotion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { animate, motion, useAnimate, useReducedMotion } from 'motion/react'
 import { useLang } from '../lib/i18n'
+import { loadSecret, openSecret } from '../lib/secret'
 import { Handle, Selection, easeOut } from './ui'
 
 /* Frame geometry, in % of the canvas (canvas aspect 1 : 1.05) */
@@ -29,6 +30,27 @@ export function HeroCanvas({ ready }: { ready: boolean }) {
   const { t } = useLang()
   const reduced = useReducedMotion()
   const size = useCount(480, ready, 1.6)
+
+  // secret: five quick taps on the photo flip the whole site over (see lib/secret.ts)
+  const [frame, animateFrame] = useAnimate<HTMLDivElement>()
+  const taps = useRef<number[]>([])
+  const onTap = () => {
+    const now = performance.now()
+    const last = taps.current[taps.current.length - 1]
+    if (last !== undefined && now - last > 900) taps.current = []
+    taps.current.push(now)
+    const n = taps.current.length
+    if (n === 2) void loadSecret()
+    if (n >= 5) {
+      taps.current = []
+      openSecret()
+      return
+    }
+    if (!reduced) {
+      const k = 1 + n * 1.2
+      void animateFrame(frame.current, { rotate: [0, -k, k, -k * 0.5, 0], scale: [1, 0.97 - n * 0.006, 1] }, { duration: 0.42 })
+    }
+  }
 
   const guide = (horizontal: boolean) =>
     horizontal
@@ -63,7 +85,12 @@ export function HeroCanvas({ ready }: { ready: boolean }) {
         ))}
 
         {/* the frame */}
-        <div className="absolute" style={{ left: `${F.left}%`, top: `${F.top}%`, width: `${F.width}%`, aspectRatio: '1 / 1' }}>
+        <div
+          ref={frame}
+          className="absolute"
+          style={{ left: `${F.left}%`, top: `${F.top}%`, width: `${F.width}%`, aspectRatio: '1 / 1', touchAction: 'manipulation' }}
+          onClick={onTap}
+        >
           <motion.span
             className="absolute bottom-full left-0 mb-2 text-[12px] font-semibold text-muted"
             initial={{ opacity: 0 }}

@@ -39,3 +39,20 @@ címek, görgetésre töltődő idővonal, KPI-k között lépkedő kijelölőke
 döntődő kártyák, mágneses gombok, egérkövető kurzorgyűrű, számlálók, kör alakban kinyíló mobilmenü,
 témaváltáskor a gombból körben szétterülő új színek.
 Ha a rendszerben be van kapcsolva a „Mozgás csökkentése”, az oldal minden animációt kikapcsol.
+
+## Rejtett hátoldal
+
+Az oldal „mögött” van egy második, személyes oldal (sport, gym, motor, gaming, setup, hobbik).
+Három módon nyílik meg, és ilyenkor az egész oldal kártyaként átfordul:
+
+- ötször gyorsan egymás után a profilképre kattintva vagy koppintva,
+- a billentyűzeten begépelve, hogy `keve`,
+- közvetlen linkkel: `tothkevemate.com/#hatoldal`.
+
+Visszafelé a „Vissza az emberhez” gomb, az Esc vagy a böngésző Vissza gombja fordítja vissza.
+A hátoldal külön fájlba töltődik, csak akkor, ha valaki megnyitja, így a főoldalt nem lassítja.
+
+- **Szövegek (HU és EN):** `src/secret/content.ts`
+- **Képek és videók:** `src/secret/media/` (a fájlokból a helyadatok és egyéb metaadatok ki vannak szedve)
+- **Szekciók és animációk:** `src/secret/Secret.tsx`, `src/secret/fx.tsx`, `src/secret/secret.css`
+- **Az átfordulás:** `src/lib/secret.ts` és a `kt-flip` animációk az `src/index.css` végén
