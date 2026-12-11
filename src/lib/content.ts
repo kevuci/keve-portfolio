@@ -18,7 +18,7 @@ export type AreaIcon = 'headset' | 'sales' | 'shield' | 'wrench' | 'mentor' | 'c
 export type TraitIcon = 'headset' | 'target' | 'users' | 'code'
 
 const en = {
-  meta: { title: 'Keve Máté Tóth – Customer support, sales & training specialist' },
+  meta: { title: 'Keve Máté Tóth' },
   nav: {
     about: 'About',
     service: 'Support & sales',
@@ -257,7 +257,7 @@ const en = {
 export type Dict = typeof en
 
 const hu: Dict = {
-  meta: { title: 'Tóth Keve Máté – Ügyfélszolgálati, sales és betanító szakember' },
+  meta: { title: 'Tóth Keve Máté' },
   nav: {
     about: 'Rólam',
     service: 'Sales & CC',
