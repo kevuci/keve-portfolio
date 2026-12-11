@@ -87,20 +87,53 @@ const hu = {
       { k: 'Pozíció', v: 'Mid main' },
       { k: 'Rang', v: 'Challenger, többször is' },
       { k: 'Csapat', v: 'E-sport csapatokban játszottam, versenyeztünk is' },
+      { k: 'Edző', v: 'Saját egyetemi csapat, én raktam össze' },
     ],
-    clipLabel: 'Animáció a YouTube-ról',
-    clipLink: 'Megnézem a YouTube-on',
-    clipFallback: 'A videó itt nem tölthető be.',
+    team: {
+      kicker: 'Az egyetemi csapat',
+      story:
+        'Az egyetemen saját e-sport csapatot raktam össze. Én válogattam a játékosokat, én vezettem az edzéseket, és én tanítottam nekik a játékot, a micro- és a macro-játéktól a draftig.',
+      note: 'Ugyanaz, amit ma a munkában is csinálok: betanítok, és visszajelzést adok.',
+      groups: [
+        {
+          name: 'Micro',
+          sub: 'Ami a sávban dől el',
+          items: ['Wave management: freeze, slow push, crash', 'Trade-ek és all-in', 'Cooldown-követés', 'Spacing és kombók', 'Last hit és CS'],
+        },
+        {
+          name: 'Macro',
+          sub: 'Ami a térképen dől el',
+          items: ['Roam- és recall-időzítés', 'Vision control: ward és sweep', 'Objective setup: drake, herald, baron', 'Rotációk és side lane', 'Tempo és power spike-ok'],
+        },
+        {
+          name: 'Csapat',
+          sub: 'Ami a csapaton múlik',
+          items: ['Draft: pick és ban', 'Shotcalling', 'Teamfight-pozicionálás', 'Kommunikáció a meccs alatt'],
+        },
+      ],
+    },
     proof: 'És ez már az enyém:',
     proofAlt: 'Saját képernyőkép a Challenger rangomról',
     champsTitle: 'A kedvenceim.',
     champsSub: 'A legjobb és legkedvesebb hőseim. Mind mid.',
     champs: [
-      { id: 'leblanc', name: 'LeBlanc', title: 'The Deceiver' },
-      { id: 'katarina', name: 'Katarina', title: 'The Sinister Blade' },
-      { id: 'vladimir', name: 'Vladimir', title: 'The Crimson Reaper' },
-      { id: 'kassadin', name: 'Kassadin', title: 'The Void Walker' },
+      { id: 'leblanc', name: 'LeBlanc', title: 'The Deceiver', tag: 'Burst · mind games' },
+      { id: 'katarina', name: 'Katarina', title: 'The Sinister Blade', tag: 'Resetek · teamfight' },
+      { id: 'vladimir', name: 'Vladimir', title: 'The Crimson Reaper', tag: 'Sustain · skálázódás' },
+      { id: 'kassadin', name: 'Kassadin', title: 'The Void Walker', tag: 'Late game · mobilitás' },
     ],
+    playstyle: {
+      kicker: 'A játékstílusom',
+      title: 'Én akarom eldönteni a meccset.',
+      lead: 'Assassinok és burst mage-ek: ezek a champok nem várják, hogy történjen valami, hanem ők csinálják. Ilyen mid vagyok én is.',
+      traits: [
+        { k: 'Burst', v: 'Egy jó trade, egy tiszta kombó, és a célpont már nincs ott.', by: 'LeBlanc · Katarina' },
+        { k: 'Roam', v: 'Ha a mid nyugodt, nem maradok ott: lemegyek botra vagy felmegyek topra, és ott is előnyt csinálok.', by: 'LeBlanc · Katarina' },
+        { k: 'Outplay', v: 'Mozgás, cselek, resetek. Azt szeretem, ha az ellenfél nem tudja, honnan jövök.', by: 'LeBlanc · Katarina · Kassadin' },
+        { k: 'Türelem', v: 'Ha a meccs nem jól indul, kivárok: farmolok, skálázódom, és a late game-ben nyerek.', by: 'Vladimir · Kassadin' },
+      ],
+      outro: 'A munkában is így működöm: gyorsan döntök, de tudom, mikor kell kivárni.',
+    },
     hoverHint: 'Vidd fölé az egeret, és megkapja a színét.',
     touchHint: 'Görgess, és amelyik középre ér, megkapja a színét.',
   },
@@ -200,20 +233,53 @@ const en: SecretDict = {
       { k: 'Role', v: 'Mid main' },
       { k: 'Rank', v: 'Challenger, more than once' },
       { k: 'Team', v: 'Played in esports teams and competed' },
+      { k: 'Coach', v: 'My own university team, built by me' },
     ],
-    clipLabel: 'Animation from YouTube',
-    clipLink: 'Watch it on YouTube',
-    clipFallback: 'The video can’t load here.',
+    team: {
+      kicker: 'The university team',
+      story:
+        'At university I put together my own esports team. I picked the players, I ran the practice sessions, and I taught them the game, from micro and macro play to the draft.',
+      note: 'The same thing I do at work today: I train people and give them feedback.',
+      groups: [
+        {
+          name: 'Micro',
+          sub: 'What gets decided in lane',
+          items: ['Wave management: freeze, slow push, crash', 'Trades and all-ins', 'Cooldown tracking', 'Spacing and combos', 'Last hits and CS'],
+        },
+        {
+          name: 'Macro',
+          sub: 'What gets decided on the map',
+          items: ['Roam and recall timings', 'Vision control: wards and sweeps', 'Objective setup: drake, herald, baron', 'Rotations and side lanes', 'Tempo and power spikes'],
+        },
+        {
+          name: 'Team',
+          sub: 'What the team decides',
+          items: ['Draft: picks and bans', 'Shotcalling', 'Teamfight positioning', 'Comms during the game'],
+        },
+      ],
+    },
     proof: 'And this one is mine:',
     proofAlt: 'My own screenshot of my Challenger rank',
     champsTitle: 'My favourites.',
     champsSub: 'My best and most loved champions. All mid.',
     champs: [
-      { id: 'leblanc', name: 'LeBlanc', title: 'The Deceiver' },
-      { id: 'katarina', name: 'Katarina', title: 'The Sinister Blade' },
-      { id: 'vladimir', name: 'Vladimir', title: 'The Crimson Reaper' },
-      { id: 'kassadin', name: 'Kassadin', title: 'The Void Walker' },
+      { id: 'leblanc', name: 'LeBlanc', title: 'The Deceiver', tag: 'Burst · mind games' },
+      { id: 'katarina', name: 'Katarina', title: 'The Sinister Blade', tag: 'Resets · teamfights' },
+      { id: 'vladimir', name: 'Vladimir', title: 'The Crimson Reaper', tag: 'Sustain · scaling' },
+      { id: 'kassadin', name: 'Kassadin', title: 'The Void Walker', tag: 'Late game · mobility' },
     ],
+    playstyle: {
+      kicker: 'My playstyle',
+      title: 'I want to be the one who decides the game.',
+      lead: 'Assassins and burst mages: these champions don’t wait for something to happen, they make it happen. That’s the kind of mid I am.',
+      traits: [
+        { k: 'Burst', v: 'One good trade, one clean combo, and the target is gone.', by: 'LeBlanc · Katarina' },
+        { k: 'Roam', v: 'When mid is quiet I don’t stay there: I go bot or top and make a lead there too.', by: 'LeBlanc · Katarina' },
+        { k: 'Outplay', v: 'Movement, tricks, resets. I like it when the enemy can’t tell where I’m coming from.', by: 'LeBlanc · Katarina · Kassadin' },
+        { k: 'Patience', v: 'When a game starts badly I wait: I farm, I scale, and I win it late.', by: 'Vladimir · Kassadin' },
+      ],
+      outro: 'That’s how I work, too: I decide fast, but I know when to wait.',
+    },
     hoverHint: 'Hover one and it gets its colour.',
     touchHint: 'Scroll, and the one in the middle gets its colour.',
   },
@@ -229,4 +295,3 @@ export const secretContent: Record<Lang, SecretDict> = { hu, en }
 
 export const SECRET_CODE = '222'
 export const SPOTIFY_PROFILE = 'https://open.spotify.com/user/ujncihpwd4wrkmfarqk8dkqtr'
-export const YT_CLIP = { id: 'SomgtSsA2EI', start: 80 }

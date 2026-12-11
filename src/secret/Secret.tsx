@@ -1,6 +1,6 @@
 import '@fontsource-variable/archivo/standard.css'
 import './secret.css'
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ChangeEvent } from 'react'
+import { Fragment, createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ChangeEvent } from 'react'
 import {
   AnimatePresence,
   motion,
@@ -19,8 +19,8 @@ import { useLang } from '../lib/i18n'
 import { closeSecret } from '../lib/secret'
 import { lockScroll, scrollToElement } from '../lib/scroll'
 import { useActiveSection, useFinePointer, useMediaQuery } from '../lib/hooks'
-import { SECRET_CODE, SPOTIFY_PROFILE, YT_CLIP, secretContent, type SecretDict } from './content'
-import { Kinetic, VelocityMarquee, VideoLoop, YouTubeClip, ease, useScrollSpeed } from './fx'
+import { SECRET_CODE, SPOTIFY_PROFILE, secretContent, type SecretDict } from './content'
+import { Kinetic, VelocityMarquee, VideoLoop, ease, useScrollSpeed } from './fx'
 
 import motoSit from './media/moto-sit.webp'
 import motoCorner from './media/moto-corner.webp'
@@ -535,16 +535,16 @@ function Music({ t }: { t: SecretDict }) {
       <div className="mx-auto max-w-[1440px] px-[max(4vw,16px)]">
         <Label n={z.n} text={z.label} />
         <h2 className="mt-4">
-          <span className="s-display s-outline block text-[clamp(34px,6vw,84px)]">
+          <span className="s-display s-outline block text-[clamp(28px,4.2vw,60px)]">
             <Kinetic text={z.pre} />
           </span>
-          <span className="s-display block text-[clamp(64px,15vw,220px)] [--w:120]">
+          <span className="s-display block text-[clamp(52px,10vw,150px)] [--w:120]">
             <Kinetic text={z.title} stagger={0.05} />
           </span>
         </h2>
 
         <div ref={countRef} className="mt-[12svh]">
-          <motion.p className="s-display text-[clamp(64px,17vw,270px)] tabular-nums" style={{ '--w': countVar } as unknown as CSSProperties}>
+          <motion.p className="s-display text-[clamp(52px,10.5vw,164px)] tabular-nums" style={{ '--w': countVar } as unknown as CSSProperties}>
             {fmt.format(mins)}
           </motion.p>
           <div className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-2">
@@ -627,7 +627,7 @@ function GenreRow({ name, bpm, label, index }: { name: string; bpm: number; labe
   return (
     <div ref={ref} className="relative overflow-hidden border-b border-white/10" style={{ '--beat': beat } as CSSProperties}>
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-[max(4vw,16px)] py-4 sm:py-6">
-        <motion.span className="s-display block min-w-0 text-[clamp(34px,10vw,170px)]" style={{ x, '--w': wVar } as unknown as CSSProperties}>
+        <motion.span className="s-display block min-w-0 text-[clamp(30px,7vw,108px)]" style={{ x, '--w': wVar } as unknown as CSSProperties}>
           <span className="s-kick block">{name}</span>
         </motion.span>
         <span className="flex shrink-0 items-center gap-3 text-white/70">
@@ -721,17 +721,16 @@ const CHAMP_ART: Record<string, { src: string; style: CSSProperties }> = {
   kassadin: { src: kassadin, style: { width: '134%', left: '50%', translate: '-50% 0' } },
 }
 
+type Gaming = SecretDict['gaming']
+
 function Gaming({ t }: { t: SecretDict }) {
   const g = t.gaming
-  const clipRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress: cp } = useScroll({ target: clipRef, offset: ['start end', 'center center'] })
-  const clipInset = useTransform(cp, [0, 1], [14, 0])
-  const clipPath = useMotionTemplate`inset(${clipInset}% ${clipInset}% ${clipInset}% ${clipInset}% round 24px)`
   const proofRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress: pp } = useScroll({ target: proofRef, offset: ['start end', 'center 55%'] })
   const tilt = useTransform(pp, [0, 1], [32, 0])
   const lift = useTransform(pp, [0, 1], [120, 0])
   const fine = useFinePointer()
+  const ps = g.playstyle
 
   return (
     <section id="s-gaming" className="relative pt-[14svh]">
@@ -740,11 +739,11 @@ function Gaming({ t }: { t: SecretDict }) {
         <h2 className="s-display mt-5 max-w-[14ch] text-[clamp(48px,8.6vw,140px)] [--w:96]">
           <Kinetic text={g.title} stagger={0.03} />
         </h2>
-        <dl className="mt-12 grid gap-0 border-t border-white/12 sm:grid-cols-3">
+        <dl className="mt-12 grid gap-0 border-t border-white/12 lg:grid-cols-4">
           {g.facts.map((f, i) => (
             <motion.div
               key={f.k}
-              className="border-b border-white/12 py-5 sm:border-b-0 sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-r-0"
+              className="border-b border-white/12 py-5 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '0px 0px -10% 0px' }}
@@ -756,31 +755,30 @@ function Gaming({ t }: { t: SecretDict }) {
           ))}
         </dl>
 
-        <div ref={clipRef} className="mt-[12svh]">
-          <motion.div style={{ clipPath }}>
-            <YouTubeClip
-              id={YT_CLIP.id}
-              start={YT_CLIP.start}
-              className="aspect-video w-full"
-              fallback={
-                <span className="flex flex-col items-center gap-4 text-white/60">
-                  <span className="text-[15px] font-medium">{g.clipFallback}</span>
-                </span>
-              }
-            />
-          </motion.div>
-          <a
-            href={`https://www.youtube.com/watch?v=${YT_CLIP.id}&t=${YT_CLIP.start}s`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-white/50 transition-colors hover:text-white"
+        {/* the university team he built and coached */}
+        <div className="mt-[16svh]">
+          <p className="s-narrow text-[13px] text-white/60">{g.team.kicker}</p>
+          <ScrollWords
+            text={g.team.story}
+            className="mt-6 max-w-[58rem] text-[clamp(28px,3.8vw,56px)] font-bold leading-[1.12] tracking-[-0.03em]"
+          />
+          <motion.p
+            className="mt-7 max-w-[36rem] text-[17px] font-medium leading-relaxed text-white/55 sm:text-[19px]"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            transition={{ duration: 0.9, ease }}
           >
-            {g.clipLabel} · {g.clipLink}
-            <ArrowUpRight size={14} strokeWidth={2.6} />
-          </a>
+            {g.team.note}
+          </motion.p>
+          <div className="mt-[10svh] grid gap-14 md:grid-cols-3 md:gap-8">
+            {g.team.groups.map((group, i) => (
+              <TeamGroup key={group.name} group={group} index={i} />
+            ))}
+          </div>
         </div>
 
-        <div ref={proofRef} className="mt-[12svh] [perspective:1400px]">
+        <div ref={proofRef} className="mt-[16svh] [perspective:1400px]">
           <p className="s-narrow text-[13px] text-white/60">{g.proof}</p>
           <motion.img
             src={challenger}
@@ -801,16 +799,143 @@ function Gaming({ t }: { t: SecretDict }) {
         </div>
         <div className="mt-[14svh] grid grid-cols-2 gap-x-4 gap-y-[14svh] sm:gap-x-6 lg:grid-cols-4 lg:gap-y-0">
           {g.champs.map((c, i) => (
-            <ChampCard key={c.id} id={c.id} name={c.name} title={c.title} index={i} />
+            <ChampCard key={c.id} id={c.id} name={c.name} title={c.title} tag={c.tag} index={i} />
           ))}
         </div>
-        <p className="mt-16 max-w-[60rem] text-[11px] leading-relaxed text-white/30">{t.riot}</p>
+
+        {/* what the champion pool says about the player */}
+        <div className="mt-[18svh]">
+          <p className="s-narrow text-[13px] text-white/60">{ps.kicker}</p>
+          <h3 className="s-display mt-4 max-w-[17ch] text-[clamp(40px,6.4vw,100px)] [--w:100]">
+            <Kinetic text={ps.title} stagger={0.025} />
+          </h3>
+          <ScrollWords
+            text={ps.lead}
+            className="mt-8 max-w-[46rem] text-[clamp(22px,2.4vw,34px)] font-bold leading-[1.25] tracking-[-0.02em]"
+          />
+          <div className="mt-[8svh] border-b border-white/12">
+            {ps.traits.map((tr, i) => (
+              <TraitRow key={tr.k} trait={tr} index={i} />
+            ))}
+          </div>
+          <motion.p
+            className="mt-10 max-w-[40rem] text-[18px] font-semibold leading-relaxed text-white/70 sm:text-[21px]"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            transition={{ duration: 0.9, ease }}
+          >
+            {ps.outro}
+          </motion.p>
+        </div>
+        <p className="mt-20 max-w-[60rem] text-[11px] leading-relaxed text-white/30">{t.riot}</p>
       </div>
     </section>
   )
 }
 
-function ChampCard({ id, name, title, index }: { id: string; name: string; title: string; index: number }) {
+/** A paragraph that lights up word by word while it scrolls through the screen. */
+function ScrollWords({ text, className = '' }: { text: string; className?: string }) {
+  const ref = useRef<HTMLParagraphElement>(null)
+  const reduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 55%'] })
+  const words = text.split(' ')
+  return (
+    <p ref={ref} className={className}>
+      {reduced
+        ? text
+        : words.map((w, i) => (
+            <Fragment key={i}>
+              <ScrollWord p={scrollYProgress} from={i / words.length} to={(i + 1) / words.length}>
+                {w}
+              </ScrollWord>
+              {i < words.length - 1 && ' '}
+            </Fragment>
+          ))}
+    </p>
+  )
+}
+
+function ScrollWord({ p, from, to, children }: { p: MotionValue<number>; from: number; to: number; children: string }) {
+  const opacity = useTransform(p, [from, to], [0.14, 1])
+  return <motion.span style={{ opacity }}>{children}</motion.span>
+}
+
+/** One coaching topic (micro, macro, team): a line draws in, then the points follow one by one. */
+function TeamGroup({ group, index }: { group: Gaming['team']['groups'][number]; index: number }) {
+  return (
+    <motion.div
+      className="group relative pt-6"
+      initial="h"
+      whileInView="s"
+      viewport={{ once: true, margin: '0px 0px -12% 0px' }}
+      variants={{ h: {}, s: { transition: { staggerChildren: 0.07, delayChildren: index * 0.14 } } }}
+    >
+      <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-white/12" />
+      <motion.span
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-px origin-left bg-white"
+        variants={{ h: { scaleX: 0 }, s: { scaleX: 1, transition: { duration: 1.3, ease } } }}
+      />
+      <div className="flex items-baseline justify-between gap-4">
+        <span className="block overflow-hidden pt-[0.2em]">
+          <motion.span
+            className="s-display block text-[clamp(44px,5.4vw,80px)] transition-[font-variation-settings] duration-700 [--w:88] group-hover:[--w:125]"
+            variants={{ h: { y: '105%' }, s: { y: '0%', transition: { duration: 1, ease } } }}
+          >
+            {group.name}
+          </motion.span>
+        </span>
+        <span className="s-narrow text-[12px] text-white/40">{String(index + 1).padStart(2, '0')}</span>
+      </div>
+      <motion.p className="mt-1 text-[15px] font-medium text-white/50" variants={{ h: { opacity: 0 }, s: { opacity: 1, transition: { duration: 0.8 } } }}>
+        {group.sub}
+      </motion.p>
+      <ul className="mt-6">
+        {group.items.map((it, i) => (
+          <motion.li
+            key={it}
+            className="flex items-baseline gap-3 border-b border-white/8 py-3 text-[16px] font-semibold text-white/85 sm:text-[17px]"
+            variants={{ h: { opacity: 0, x: -24 }, s: { opacity: 1, x: 0, transition: { duration: 0.8, ease } } }}
+          >
+            <span className="s-narrow w-6 shrink-0 text-[11px] text-white/35">{String(i + 1).padStart(2, '0')}</span>
+            {it}
+          </motion.li>
+        ))}
+      </ul>
+    </motion.div>
+  )
+}
+
+/** A playstyle trait: its word widens and slides in as the row scrolls up, a line draws above it. */
+function TraitRow({ trait, index }: { trait: Gaming['playstyle']['traits'][number]; index: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 95%', 'start 55%'] })
+  const w = useTransform(scrollYProgress, [0, 1], [58, 122])
+  const wVar = useMotionTemplate`${w}`
+  const x = useTransform(scrollYProgress, [0, 1], ['-8%', '0%'])
+  const fade = useTransform(scrollYProgress, [0, 0.6], [0, 1])
+  return (
+    <div ref={ref} className="relative grid gap-3 py-8 sm:py-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_minmax(0,0.42fr)] lg:items-baseline lg:gap-10">
+      <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-white/12" />
+      <motion.span aria-hidden className="absolute inset-x-0 top-0 h-px origin-left bg-white" style={{ scaleX: scrollYProgress }} />
+      <div className="flex min-w-0 items-baseline gap-4">
+        <span className="s-narrow text-[12px] text-white/40">{String(index + 1).padStart(2, '0')}</span>
+        <motion.span className="s-display block text-[clamp(44px,6.6vw,108px)]" style={{ '--w': wVar, x } as unknown as CSSProperties}>
+          {trait.k}
+        </motion.span>
+      </div>
+      <motion.p className="max-w-[34rem] text-[17px] font-medium leading-relaxed text-white/75 sm:text-[19px]" style={{ opacity: fade }}>
+        {trait.v}
+      </motion.p>
+      <motion.span className="s-narrow text-[12px] leading-relaxed text-white/45 lg:text-right" style={{ opacity: fade }}>
+        {trait.by}
+      </motion.span>
+    </div>
+  )
+}
+
+function ChampCard({ id, name, title, tag, index }: { id: string; name: string; title: string; tag: string; index: number }) {
   const art = CHAMP_ART[id]
   const ref = useRef<HTMLDivElement>(null)
   const fine = useFinePointer()
@@ -847,6 +972,7 @@ function ChampCard({ id, name, title, index }: { id: string; name: string; title
         <span className="s-display text-[clamp(22px,2.4vw,32px)] transition-[font-variation-settings] duration-500 [--w:96] group-data-[on=true]:[--w:125]">{name}</span>
         <span className="text-[12px] font-semibold text-white/45">{title}</span>
       </div>
+      <span className="s-narrow mt-2 block text-[11px] text-white/45 transition-colors duration-500 group-data-[on=true]:text-white">{tag}</span>
     </motion.div>
   )
 }

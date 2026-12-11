@@ -1,8 +1,7 @@
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, type ReactNode } from 'react'
 import {
   motion,
   useAnimationFrame,
-  useInView,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -166,116 +165,5 @@ export function VideoLoop({ src, poster, className, label }: { src: string; post
       aria-label={label}
       disablePictureInPicture
     />
-  )
-}
-
-/* ---------- YouTube clip ---------- */
-
-type YTPlayer = { playVideo(): void; pauseVideo(): void; mute(): void; seekTo(s: number, allow: boolean): void; destroy(): void }
-type YTNamespace = {
-  Player: new (
-    el: HTMLElement,
-    o: {
-      videoId: string
-      host?: string
-      playerVars?: Record<string, number | string>
-      events?: { onReady?: (e: { target: YTPlayer }) => void; onStateChange?: (e: { data: number; target: YTPlayer }) => void; onError?: () => void }
-    },
-  ) => YTPlayer
-}
-declare global {
-  interface Window {
-    YT?: YTNamespace
-    onYouTubeIframeAPIReady?: () => void
-  }
-}
-
-let ytApi: Promise<YTNamespace> | null = null
-function loadYouTube(): Promise<YTNamespace> {
-  if (window.YT?.Player) return Promise.resolve(window.YT)
-  if (ytApi) return ytApi
-  ytApi = new Promise<YTNamespace>((resolve, reject) => {
-    const timer = window.setTimeout(() => reject(new Error('timeout')), 9000)
-    const prev = window.onYouTubeIframeAPIReady
-    window.onYouTubeIframeAPIReady = () => {
-      prev?.()
-      window.clearTimeout(timer)
-      if (window.YT) resolve(window.YT)
-    }
-    const s = document.createElement('script')
-    s.src = 'https://www.youtube.com/iframe_api'
-    s.async = true
-    s.onerror = () => {
-      window.clearTimeout(timer)
-      reject(new Error('blocked'))
-    }
-    document.head.appendChild(s)
-  }).catch((e) => {
-    ytApi = null
-    throw e
-  })
-  return ytApi
-}
-
-/**
- * A muted YouTube clip used like a background video: it starts at `start`, plays only on screen
- * and jumps back to `start` when it ends. It loads only when it comes near the screen.
- */
-export function YouTubeClip({ id, start, className = '', fallback }: { id: string; start: number; className?: string; fallback: ReactNode }) {
-  const wrapRef = useRef<HTMLDivElement>(null)
-  const mountRef = useRef<HTMLDivElement>(null)
-  const near = useInView(wrapRef, { once: true, margin: '400px 0px' })
-  const visible = useInView(wrapRef, { margin: '0px 0px -10% 0px' })
-  const player = useRef<YTPlayer | null>(null)
-  const [state, setState] = useState<'idle' | 'ready' | 'failed'>('idle')
-  const reduced = useReducedMotion()
-
-  useEffect(() => {
-    if (!near || !mountRef.current) return
-    let cancelled = false
-    const el = document.createElement('div')
-    mountRef.current.appendChild(el)
-    loadYouTube()
-      .then((YT) => {
-        if (cancelled) return
-        player.current = new YT.Player(el, {
-          videoId: id,
-          host: 'https://www.youtube-nocookie.com',
-          playerVars: { start, autoplay: 0, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0 },
-          events: {
-            onReady: (e) => {
-              e.target.mute()
-              setState('ready')
-            },
-            onStateChange: (e) => {
-              if (e.data === 0) {
-                e.target.seekTo(start, true)
-                e.target.playVideo()
-              }
-            },
-            onError: () => setState('failed'),
-          },
-        })
-      })
-      .catch(() => !cancelled && setState('failed'))
-    return () => {
-      cancelled = true
-      player.current?.destroy()
-      player.current = null
-      el.remove()
-    }
-  }, [near, id, start])
-
-  useEffect(() => {
-    if (state !== 'ready' || !player.current) return
-    if (visible && !reduced) player.current.playVideo()
-    else player.current.pauseVideo()
-  }, [visible, state, reduced])
-
-  return (
-    <div ref={wrapRef} className={`relative overflow-hidden bg-[#111] ${className}`}>
-      <div ref={mountRef} aria-hidden className={`s-yt pointer-events-none absolute inset-0 transition-opacity duration-700 ${state === 'ready' ? 'opacity-100' : 'opacity-0'}`} />
-      {state === 'failed' && <div className="absolute inset-0 grid place-items-center p-6 text-center">{fallback}</div>}
-    </div>
   )
 }
