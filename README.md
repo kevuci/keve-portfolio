@@ -42,12 +42,16 @@ Ha a rendszerben be van kapcsolva a „Mozgás csökkentése”, az oldal minden
 
 ## Rejtett hátoldal
 
-Az oldal „mögött” van egy második, személyes oldal (sport, gym, motor, gaming, setup, hobbik).
+Az oldal „mögött” van egy második, személyes oldal, fekete-fehérben, görgetésre mozgó animációkkal.
+Három fejezete van: **Adrenalin** (motor, pályanapok, küzdősport), **Zene** (Spotify-percek, műfajok, Skrillex) és **Gaming** (League of Legends, Challenger, kedvenc karakterek).
 Három módon nyílik meg, és ilyenkor az egész oldal kártyaként átfordul:
 
 - ötször gyorsan egymás után a profilképre kattintva vagy koppintva,
 - a billentyűzeten begépelve, hogy `keve`,
 - közvetlen linkkel: `tothkevemate.com/#hatoldal`.
+
+Átfordulás után a tartalom elmosva látszik, amíg a látogató be nem írja a kódot: `222`.
+Entert nyomni nem kell, a harmadik számjegy után magától elfogadja. A kód a böngészőben fut, ezért ez játékos zár, nem valódi védelem.
 
 Visszafelé a „Vissza az emberhez” gomb, az Esc vagy a böngésző Vissza gombja fordítja vissza.
 A hátoldal külön fájlba töltődik, csak akkor, ha valaki megnyitja, így a főoldalt nem lassítja.
