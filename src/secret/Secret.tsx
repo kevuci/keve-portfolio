@@ -260,7 +260,7 @@ function Hero({ t }: { t: SecretDict }) {
             </span>
           </motion.span>
 
-          <h1 key={lang} className="s-display mt-7 text-[clamp(58px,9.4vw,148px)]">
+          <h1 key={lang} className="s-display mt-7 text-[clamp(58px,9.4vw,148px)] leading-[0.97]">
             <Kinetic text={t.hero.lines[0]} className="s-outline block" delay={0.8} />
             <Kinetic text={t.hero.lines[1]} className="block" delay={0.95} />
             <motion.span
