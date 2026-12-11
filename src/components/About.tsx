@@ -1,8 +1,8 @@
-import { BookOpen, CodeXml, Trophy, Users } from 'lucide-react'
+import { CodeXml, Headset, Target, Users } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import { Reveal, SectionHead, TiltCard } from './ui'
 
-const icons = { trophy: Trophy, users: Users, code: CodeXml, book: BookOpen }
+const icons = { headset: Headset, target: Target, users: Users, code: CodeXml }
 
 export function About() {
   const { t } = useLang()

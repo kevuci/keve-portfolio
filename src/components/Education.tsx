@@ -12,7 +12,7 @@ export function Education() {
   const { t } = useLang()
   const e = t.education
   return (
-    <section id="education" className="band relative">
+    <section id="education" className="band relative bg-bg2">
       <div className="wrap">
         <SectionHead label={e.label} title={e.title} />
         <div className="grid items-start gap-5 lg:grid-cols-12">

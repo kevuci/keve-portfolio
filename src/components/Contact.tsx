@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { motion } from 'motion/react'
-import { ArrowUp, ArrowUpRight, Check, Copy, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Check, Copy, Download, FileText, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import { contact } from '../lib/content'
 import { scrollToId } from '../lib/scroll'
@@ -64,6 +64,9 @@ export function Contact() {
     window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(c.form.subject)}&body=${encodeURIComponent(body)}`
   }
 
+  const cvLink =
+    'inline-flex min-h-10 items-center gap-1.5 rounded-full border border-band-rule px-4 text-[14px] font-semibold text-band-ink transition-colors hover:border-band-ink'
+
   const field =
     'w-full rounded-2xl border-2 border-band-rule bg-white/[0.04] px-4 text-[16px] text-band-ink placeholder:text-band-muted/70 outline-none transition-colors focus:border-accent'
 
@@ -110,6 +113,16 @@ export function Contact() {
               </Row>
               <Row icon={<MapPin size={18} />} label={c.labels.location}>
                 {c.location}
+              </Row>
+              <Row icon={<FileText size={18} />} label={c.labels.cv}>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <a href={contact.cv} target="_blank" rel="noopener" className={cvLink}>
+                    <ArrowUpRight size={15} /> {c.cvOpen}
+                  </a>
+                  <a href={contact.cv} download={contact.cvFile} className={cvLink}>
+                    <Download size={15} /> {c.cvDownload}
+                  </a>
+                </div>
               </Row>
             </Reveal>
           </div>

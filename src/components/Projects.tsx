@@ -96,7 +96,7 @@ export function Projects() {
   const { t } = useLang()
   const p = t.projects
   return (
-    <section id="projects" className="band relative bg-bg2">
+    <section id="projects" className="band relative">
       <div className="wrap">
         <SectionHead label={p.label} title={p.title} intro={p.intro} />
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

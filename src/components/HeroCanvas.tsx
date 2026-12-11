@@ -108,12 +108,13 @@ export function HeroCanvas({ ready }: { ready: boolean }) {
             key={c}
             className="absolute"
             style={chipPos[i]}
+            title={t.hero.chipsLabel}
             initial={{ opacity: 0, scale: 0.85 }}
             animate={ready ? { opacity: 1, scale: 1 } : {}}
             transition={{ delay: 2 + i * 0.12, type: 'spring', stiffness: 300, damping: 20 }}
           >
             <motion.span
-              className="flex items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-card px-3 py-1.5 text-[13px] font-semibold shadow-[0_10px_28px_-14px_rgba(0,0,0,.35)]"
+              className="flex items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-card px-3.5 py-1.5 text-[13px] font-extrabold tracking-[0.02em] shadow-[0_10px_28px_-14px_rgba(0,0,0,.35)]"
               animate={reduced ? undefined : { y: [0, -7, 0] }}
               transition={{ duration: 4 + i * 0.7, repeat: Infinity, ease: 'easeInOut', delay: i * 0.4 }}
             >

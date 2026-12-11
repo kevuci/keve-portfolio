@@ -90,7 +90,7 @@ export function Magnetic({ children, strength = 0.3, className }: { children: Re
 }
 
 /** Counts up from 0 when scrolled into view. */
-export function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
+export function Counter({ to, suffix = '', prefix = '' }: { to: number; suffix?: string; prefix?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' })
   const [val, setVal] = useState(0)
@@ -101,6 +101,7 @@ export function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
   }, [inView, to])
   return (
     <span ref={ref} className="tabular-nums">
+      {prefix}
       {val}
       {suffix}
     </span>

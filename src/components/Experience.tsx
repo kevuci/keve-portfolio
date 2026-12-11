@@ -12,7 +12,7 @@ export function Experience() {
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
   return (
-    <section id="experience" className="band relative bg-bg2">
+    <section id="experience" className="band relative">
       <div className="wrap">
         <SectionHead label={e.label} title={e.title} />
         <ol ref={ref} className="relative">
@@ -24,7 +24,7 @@ export function Experience() {
             style={{ scaleY: fill }}
           />
           {e.items.map((it) => (
-            <li key={it.org} className="relative grid gap-3 pb-14 pl-10 last:pb-0 sm:pl-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-0 lg:pl-0">
+            <li key={it.role} className="relative grid gap-3 pb-14 pl-10 last:pb-0 sm:pl-14 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-0 lg:pl-0">
               <Reveal y={16} className="lg:pr-10 lg:text-right">
                 <p className="text-[15px] font-semibold text-accent">{it.period}</p>
                 {it.place && (

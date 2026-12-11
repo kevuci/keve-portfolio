@@ -1,7 +1,7 @@
 /*
   VOICE   Calm, precise, minimal: a young developer with an eye for detail.
   IDEA    A design canvas. Keve is the selected frame; sections are layers.
-  PICTURE The portrait as a selected frame: handles, size tag, guides, a live cursor.
+  PICTURE The portrait as a selected frame: handles, size tag, guides, KPI tags around it.
   COLOUR  White / near-black ground, greys, one blue accent (the selection colour).
   TYPE    Figtree 800 for names and titles, Figtree for text. LAYOUT: generous air, thin rules.
 */
@@ -23,6 +23,7 @@
   --band-muted: #9c9fa6;
   --band-rule: #2a2c31;
   --danger: light-dark(#d4302b, #ff7a73);
+  --ok: light-dark(#16a34a, #4ade80);
 }
 :root[data-theme='light'] {
   color-scheme: light;
@@ -45,6 +46,7 @@
   --color-band-rule: var(--band-rule);
   --color-accent: var(--accent);
   --color-danger: var(--danger);
+  --color-ok: var(--ok);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -133,6 +135,27 @@ svg {
     grid-template-areas: 'title map' 'body map';
     align-items: end;
   }
+}
+
+/* nav: a soft light travelling along the bottom edge, slow enough to stay in the background */
+.nav-sheen {
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 70%, transparent), transparent);
+  animation: nav-sheen 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes nav-sheen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* theme switch: the new mode spreads out as a circle from the button (see lib/theme.ts) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* marquee */

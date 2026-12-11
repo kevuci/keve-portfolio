@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'motion/react'
-import { Mail, Phone } from 'lucide-react'
+import { FileText, Mail, Phone } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import { contact, sectionIds, type Lang } from '../lib/content'
 import { useActiveSection } from '../lib/hooks'
 import { lockScroll, scrollToId } from '../lib/scroll'
 import { LinkedInIcon, Selection } from './ui'
+import { CvButton, ThemeToggle } from './Controls'
 
 export function LangToggle({ id, inverted = false }: { id: string; inverted?: boolean }) {
   const { lang, setLang } = useLang()
@@ -18,7 +19,7 @@ export function LangToggle({ id, inverted = false }: { id: string; inverted?: bo
       {(['hu', 'en'] as Lang[]).map((l) => {
         const on = lang === l
         return (
-          <button key={l} type="button" aria-pressed={on} onClick={() => setLang(l)} className="relative min-h-9 min-w-11 rounded-full px-3">
+          <button key={l} type="button" aria-pressed={on} onClick={() => setLang(l)} className="relative min-h-8 min-w-9 rounded-full px-2 sm:min-h-9 sm:min-w-11 sm:px-3">
             {on && (
               <motion.span
                 layoutId={`lang-pill-${id}`}
@@ -81,7 +82,7 @@ export function Nav() {
           open ? 'border-b border-transparent bg-transparent' : scrolled ? 'border-b border-rule bg-bg/85 backdrop-blur-xl' : 'border-b border-transparent'
         }`}
       >
-        <div className="wrap flex h-[68px] items-center gap-4 lg:gap-8">
+        <div className="wrap flex h-[68px] items-center gap-3 xl:gap-6">
           <a
             href="#top"
             onClick={(e) => {
@@ -91,7 +92,8 @@ export function Nav() {
             aria-label={t.nav.home}
             className="group flex shrink-0 items-center gap-3"
           >
-            <span className="relative size-10 shrink-0 overflow-hidden rounded-full bg-bg2 ring-1 ring-rule transition-[box-shadow] duration-300 group-hover:ring-2 group-hover:ring-accent">
+            <span className="relative shrink-0">
+              <span className="relative block size-10 overflow-hidden rounded-full bg-bg2 ring-1 ring-rule transition-[box-shadow] duration-300 group-hover:ring-2 group-hover:ring-accent">
               <picture>
                 <source srcSet="./keve.webp" type="image/webp" />
                 <img
@@ -103,13 +105,19 @@ export function Nav() {
                   className="h-full w-full scale-110 object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-125 group-hover:grayscale-0"
                 />
               </picture>
+              </span>
+              {/* "available" status: a slow, quiet pulse */}
+              <span className="absolute -bottom-0.5 -right-0.5 flex size-3.5" title={t.nav.available}>
+                <span className="absolute inset-0 animate-[ping_2.6s_cubic-bezier(0,0,0.2,1)_infinite] rounded-full bg-ok opacity-60" />
+                <span className="relative size-3.5 rounded-full border-2 border-bg bg-ok" />
+              </span>
             </span>
-            <span className="text-[15px] font-bold leading-tight lg:hidden xl:block">{lang === 'hu' ? 'Tóth Keve Máté' : 'Keve Máté Tóth'}</span>
+            <span className="hidden text-[15px] font-bold leading-tight sm:block xl:hidden 2xl:block">{lang === 'hu' ? 'Tóth Keve Máté' : 'Keve Máté Tóth'}</span>
           </a>
 
           {/* desktop: a selection frame jumps to the active section */}
-          <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
-            <ul className="flex items-center gap-1">
+          <nav aria-label="Main" className="hidden flex-1 justify-center xl:flex">
+            <ul className="flex items-center gap-0.5 2xl:gap-1">
               {sectionIds.map((id) => {
                 const on = id === active
                 return (
@@ -121,7 +129,7 @@ export function Nav() {
                         go(id)
                       }}
                       aria-current={on ? 'true' : undefined}
-                      className="relative block px-4 py-2 text-[14px] font-semibold"
+                      className="relative block whitespace-nowrap px-3 py-2 text-[14px] font-semibold 2xl:px-4"
                     >
                       {on && (
                         <motion.span layoutId="nav-selection" className="absolute inset-0" transition={{ type: 'spring', stiffness: 380, damping: 32 }}>
@@ -136,8 +144,10 @@ export function Nav() {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-3 lg:ml-0">
+          <div className="ml-auto flex items-center gap-1.5 sm:gap-2.5 xl:ml-0">
             <LangToggle id="header" />
+            <ThemeToggle />
+            <CvButton />
             <button
               ref={burgerRef}
               type="button"
@@ -145,7 +155,7 @@ export function Nav() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t.nav.close : t.nav.menu}
-              className="relative grid size-11 place-items-center rounded-full bg-ink text-bg lg:hidden"
+              className="relative grid size-10 shrink-0 place-items-center rounded-full border border-rule text-ink transition-colors hover:border-ink sm:size-11 xl:hidden"
             >
               <motion.span
                 className="absolute h-[2px] w-5 rounded-full bg-current"
@@ -160,6 +170,11 @@ export function Nav() {
             </button>
           </div>
         </div>
+
+        {/* a soft light that keeps travelling along the bottom edge */}
+        <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-px overflow-hidden" style={{ opacity: open ? 0 : 1 }}>
+          <span className="nav-sheen absolute inset-y-0 left-0 w-1/3" />
+        </span>
 
         {/* reading progress */}
         <motion.div
@@ -176,7 +191,7 @@ export function Nav() {
             role="dialog"
             aria-modal="true"
             aria-label={t.nav.menu}
-            className="fixed inset-0 z-40 bg-bg lg:hidden"
+            className="fixed inset-0 z-40 bg-bg xl:hidden"
             initial={{ clipPath: 'circle(0px at calc(100% - 42px) 34px)' }}
             animate={{ clipPath: 'circle(160% at calc(100% - 42px) 34px)' }}
             exit={{ clipPath: 'circle(0px at calc(100% - 42px) 34px)' }}
@@ -233,6 +248,9 @@ export function Nav() {
                 </a>
                 <a href={contact.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 py-1 font-semibold">
                   <LinkedInIcon size={18} /> {contact.linkedinLabel}
+                </a>
+                <a href={contact.cv} target="_blank" rel="noopener" className="flex items-center gap-3 py-1 font-semibold">
+                  <FileText size={18} /> {t.nav.cvMenu}
                 </a>
               </motion.div>
             </div>

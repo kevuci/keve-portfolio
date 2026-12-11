@@ -3,14 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tóth Keve Máté – Portfolio</title>
-    <meta name="description" content="Tóth Keve Máté – frontend developer and peer mentor from Eger, Hungary. React, TypeScript, Tailwind, Vite." />
+    <title>Tóth Keve Máté – Ügyfélszolgálati, sales és betanító szakember</title>
+    <meta name="description" content="Tóth Keve Máté – customer support, sales and training specialist. 4+ years at Magyar Telekom, 50+ new hires trained. Available immediately, Budapest or remote." />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)" />
-    <meta property="og:title" content="Tóth Keve Máté – Portfolio" />
-    <meta property="og:description" content="Frontend developer & peer mentor. React, TypeScript, Tailwind, Vite." />
+    <meta property="og:title" content="Tóth Keve Máté – Customer support, sales & training" />
+    <meta property="og:description" content="4+ years in customer service and sales at Magyar Telekom, 50+ new hires trained. Available immediately." />
     <meta property="og:image" content="./keve.jpg" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      // apply a saved light / dark choice before the first paint (see src/lib/theme.ts)
+      try {
+        var t = localStorage.getItem('theme')
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.content = t === 'dark' ? '#0c0d0f' : '#ffffff'
+          })
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

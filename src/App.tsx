@@ -5,6 +5,7 @@ import { initSmoothScroll, prefersReducedMotion, scrollToId } from './lib/scroll
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
+import { Service } from './components/Service'
 import { Experience } from './components/Experience'
 import { Skills } from './components/Skills'
 import { Projects } from './components/Projects'
@@ -50,6 +51,7 @@ export default function App() {
         <main id="main">
           <Hero ready={ready} />
           <About />
+          <Service />
           <Experience />
           <Skills />
           <Projects />

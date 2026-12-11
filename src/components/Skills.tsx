@@ -66,7 +66,7 @@ export function Skills() {
   const half = Math.ceil(all.length / 2)
 
   return (
-    <section id="skills" className="band relative overflow-clip">
+    <section id="skills" className="band relative overflow-clip bg-bg2">
       <div className="wrap">
         <SectionHead label={s.label} title={s.title} intro={s.intro} />
       </div>

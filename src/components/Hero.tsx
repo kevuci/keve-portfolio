@@ -37,7 +37,7 @@ export function Hero({ ready }: { ready: boolean }) {
               {...fade(0)}
               className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-rule bg-bg px-4 py-2 text-[13px] font-semibold"
             >
-              <span className="relative flex size-2.5">
+              <span className="relative flex size-2.5 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-50" />
                 <span className="relative inline-flex size-2.5 rounded-full bg-accent" />
               </span>
@@ -94,10 +94,10 @@ export function Hero({ ready }: { ready: boolean }) {
             <motion.div {...fade(0.7)} className="mt-8 flex flex-wrap gap-3">
               <Magnetic>
                 <a
-                  href="#projects"
+                  href="#service"
                   onClick={(e) => {
                     e.preventDefault()
-                    scrollToId('projects')
+                    scrollToId('service')
                   }}
                   className="group inline-flex h-14 items-center gap-3 rounded-full bg-ink pl-7 pr-2 text-[16px] font-bold text-bg"
                 >
