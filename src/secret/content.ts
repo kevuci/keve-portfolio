@@ -80,6 +80,7 @@ const hu = {
     },
     backAlt: 'Tóth Keve Máté hátulról, kettős bicepszpózban egy edzőteremben',
     darkAlt: 'Tóth Keve Máté felsőteste alulról fényképezve, félhomályban',
+    shirtAlt: 'Tóth Keve Máté edzőpólóban, bicepszpózban egy faburkolatú fal előtt',
   },
   zene: {
     n: '03',
@@ -251,6 +252,7 @@ const en: SecretDict = {
     },
     backAlt: 'Keve Máté Tóth from behind, in a double biceps pose in a gym',
     darkAlt: 'Keve Máté Tóth’s upper body photographed from below in low light',
+    shirtAlt: 'Keve Máté Tóth in a training shirt, flexing his biceps in front of a wood-panelled wall',
   },
   zene: {
     n: '03',

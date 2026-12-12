@@ -33,6 +33,7 @@ import physiqueMp4 from './media/physique.mp4'
 import physiquePoster from './media/physique-poster.webp'
 import gymBack from './media/gym-back.webp'
 import gymDark from './media/gym-dark.webp'
+import gymShirt from './media/gym-shirt.webp'
 import leblanc from './media/champs/leblanc.webp'
 import katarina from './media/champs/katarina.webp'
 import vladimir from './media/champs/vladimir.webp'
@@ -533,10 +534,13 @@ function Training({ t }: { t: SecretDict }) {
   const photosRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress: pp } = useScroll({ target: photosRef, offset: ['start end', 'end start'] })
   const backY = useTransform(pp, [0, 1], [60, -60])
-  const darkY = useTransform(pp, [0, 1], [160, -120])
+  const wideY = useTransform(pp, [0, 1], [90, -40])
+  const darkY = useTransform(pp, [0, 1], [130, -40])
   const backReveal = useTransform(pp, [0, 0.35], [100, 0])
   const backClip = useMotionTemplate`inset(${backReveal}% 0 0 0 round 22px)`
-  const darkReveal = useTransform(pp, [0.08, 0.45], [100, 0])
+  const wideReveal = useTransform(pp, [0.04, 0.34], [100, 0])
+  const wideClip = useMotionTemplate`inset(0 ${wideReveal}% 0 0 round 22px)`
+  const darkReveal = useTransform(pp, [0.1, 0.45], [100, 0])
   const darkClip = useMotionTemplate`inset(0 0 ${darkReveal}% 0 round 22px)`
 
   return (
@@ -593,9 +597,9 @@ function Training({ t }: { t: SecretDict }) {
           ))}
         </dl>
 
-        {/* two photos drifting at different speeds */}
-        <div ref={photosRef} className="mx-auto mt-[14svh] grid max-w-[1000px] grid-cols-[1.05fr_1fr] items-end gap-3 sm:gap-6">
-          <motion.div style={{ y: backY }}>
+        {/* three photos drifting at different speeds; on phones the wide one sits on top */}
+        <div ref={photosRef} className="s-gym-grid mx-auto mt-[14svh] max-w-[1000px]">
+          <motion.div className="[grid-area:back]" style={{ y: backY }}>
             <motion.img
               src={gymBack}
               alt={e.backAlt}
@@ -604,7 +608,16 @@ function Training({ t }: { t: SecretDict }) {
               style={{ clipPath: backClip }}
             />
           </motion.div>
-          <motion.div className="mb-[18%]" style={{ y: darkY }}>
+          <motion.div className="[grid-area:wide]" style={{ y: wideY }}>
+            <motion.img
+              src={gymShirt}
+              alt={e.shirtAlt}
+              loading="lazy"
+              className="aspect-[1400/801] w-full object-cover"
+              style={{ clipPath: wideClip }}
+            />
+          </motion.div>
+          <motion.div className="[grid-area:dark]" style={{ y: darkY }}>
             <motion.img
               src={gymDark}
               alt={e.darkAlt}
