@@ -8,6 +8,7 @@ const hu = {
   backShort: 'Vissza',
   chapters: [
     { id: 's-adrenalin', label: 'Adrenalin' },
+    { id: 's-edzes', label: 'Edzés' },
     { id: 's-zene', label: 'Zene' },
     { id: 's-gaming', label: 'Gaming' },
   ],
@@ -55,8 +56,33 @@ const hu = {
       ],
     },
   },
-  zene: {
+  edzes: {
     n: '02',
+    label: 'Edzés',
+    pre: 'Az',
+    title: 'Edzés.',
+    intro:
+      'Három éve edzek rendszeresen. A célom egy esztétikusabb, szálkásabb alkat: több izom úgy, hogy a testzsír közben alacsony maradjon.',
+    videoLabel: 'Saját fekete-fehér felvétel a formámról',
+    stats: [
+      { v: '3', l: 'év rendszeres edzés' },
+      { v: '75–77', l: 'kg a jelenlegi testsúlyom' },
+      { v: '~10%', l: 'testzsír' },
+      { v: '80–85', l: 'kg a célom' },
+    ],
+    scale: {
+      kicker: 'Testsúly',
+      title: 'Merre tartok.',
+      now: 'Most',
+      target: 'Cél',
+      unit: 'kg',
+      note: 'A cél nem a puszta tömeg, hanem a minőség: az új kilók izomként érkezzenek, a testzsír pedig maradjon 10% körül.',
+    },
+    backAlt: 'Tóth Keve Máté hátulról, kettős bicepszpózban egy edzőteremben',
+    darkAlt: 'Tóth Keve Máté felsőteste alulról fényképezve, félhomályban',
+  },
+  zene: {
+    n: '03',
     label: 'Zene',
     pre: 'A',
     title: 'Zene.',
@@ -82,7 +108,7 @@ const hu = {
     },
   },
   gaming: {
-    n: '03',
+    n: '04',
     label: 'Gaming',
     title: '15+ év League of Legends.',
     facts: [
@@ -153,6 +179,7 @@ const en: SecretDict = {
   backShort: 'Back',
   chapters: [
     { id: 's-adrenalin', label: 'Adrenaline' },
+    { id: 's-edzes', label: 'Training' },
     { id: 's-zene', label: 'Music' },
     { id: 's-gaming', label: 'Gaming' },
   ],
@@ -200,8 +227,33 @@ const en: SecretDict = {
       ],
     },
   },
-  zene: {
+  edzes: {
     n: '02',
+    label: 'Training',
+    pre: 'The',
+    title: 'Training.',
+    intro:
+      'I have been training consistently for three years. My goal is a more aesthetic, leaner build: more muscle while keeping body fat low.',
+    videoLabel: 'My own black-and-white footage of my physique',
+    stats: [
+      { v: '3', l: 'years of consistent training' },
+      { v: '75–77', l: 'kg current body weight' },
+      { v: '~10%', l: 'body fat' },
+      { v: '80–85', l: 'kg target' },
+    ],
+    scale: {
+      kicker: 'Body weight',
+      title: 'Where I’m heading.',
+      now: 'Now',
+      target: 'Target',
+      unit: 'kg',
+      note: 'The goal is quality, not mass: the new kilos should come as muscle, with body fat staying around 10%.',
+    },
+    backAlt: 'Keve Máté Tóth from behind, in a double biceps pose in a gym',
+    darkAlt: 'Keve Máté Tóth’s upper body photographed from below in low light',
+  },
+  zene: {
+    n: '03',
     label: 'Music',
     pre: 'The',
     title: 'Music.',
@@ -227,7 +279,7 @@ const en: SecretDict = {
     },
   },
   gaming: {
-    n: '03',
+    n: '04',
     label: 'Gaming',
     title: '15+ years of League of Legends.',
     facts: [

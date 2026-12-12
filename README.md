@@ -43,7 +43,7 @@ Ha a rendszerben be van kapcsolva a „Mozgás csökkentése”, az oldal minden
 ## Rejtett hátoldal
 
 Az oldal „mögött” van egy második, személyes oldal, fekete-fehérben, görgetésre mozgó animációkkal.
-Három fejezete van: **Adrenalin** (motor, pályanapok, küzdősport), **Zene** (Spotify-percek, műfajok, Skrillex) és **Gaming** (League of Legends, Challenger, kedvenc karakterek).
+Négy fejezete van: **Adrenalin** (motor, pályanapok, versenysport), **Edzés** (forma, testsúlycél), **Zene** (Spotify-percek, műfajok, Skrillex) és **Gaming** (League of Legends, egyetemi csapat, játékstílus).
 Három módon nyílik meg, és ilyenkor az egész oldal kártyaként átfordul:
 
 - ötször gyorsan egymás után a profilképre kattintva vagy koppintva,

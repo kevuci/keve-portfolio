@@ -29,12 +29,16 @@ import boxPoster from './media/box-poster.webp'
 import festivalMp4 from './media/festival.mp4'
 import festivalPoster from './media/festival-poster.webp'
 import challenger from './media/challenger.webp'
+import physiqueMp4 from './media/physique.mp4'
+import physiquePoster from './media/physique-poster.webp'
+import gymBack from './media/gym-back.webp'
+import gymDark from './media/gym-dark.webp'
 import leblanc from './media/champs/leblanc.webp'
 import katarina from './media/champs/katarina.webp'
 import vladimir from './media/champs/vladimir.webp'
 import kassadin from './media/champs/kassadin.webp'
 
-const CHAPTERS = ['s-adrenalin', 's-zene', 's-gaming'] as const
+const CHAPTERS = ['s-adrenalin', 's-edzes', 's-zene', 's-gaming'] as const
 
 /** True once the code has been accepted: the page's own entrance animations wait for it. */
 const Unlocked = createContext(false)
@@ -101,6 +105,7 @@ export function Secret() {
         >
           <main>
             <Adrenalin t={t} />
+            <Training t={t} />
             <Music t={t} />
             <Gaming t={t} />
             <Outro t={t} />
@@ -515,7 +520,194 @@ function ModRow({ text, line, index }: { text: string; line: MotionValue<number>
   )
 }
 
-/* ---------------------------------------------------------------- 02 music */
+/* ---------------------------------------------------------------- 02 training */
+
+function Training({ t }: { t: SecretDict }) {
+  const e = t.edzes
+  const videoRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress: vp } = useScroll({ target: videoRef, offset: ['start end', 'center center'] })
+  const inset = useTransform(vp, [0, 1], [16, 0])
+  const clipPath = useMotionTemplate`inset(${inset}% ${inset}% ${inset}% ${inset}% round 24px)`
+  const videoScale = useTransform(vp, [0, 1], [1.18, 1])
+
+  const photosRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress: pp } = useScroll({ target: photosRef, offset: ['start end', 'end start'] })
+  const backY = useTransform(pp, [0, 1], [60, -60])
+  const darkY = useTransform(pp, [0, 1], [160, -120])
+  const backReveal = useTransform(pp, [0, 0.35], [100, 0])
+  const backClip = useMotionTemplate`inset(${backReveal}% 0 0 0 round 22px)`
+  const darkReveal = useTransform(pp, [0.08, 0.45], [100, 0])
+  const darkClip = useMotionTemplate`inset(0 0 ${darkReveal}% 0 round 22px)`
+
+  return (
+    <section id="s-edzes" className="relative pt-[18svh]">
+      <div className="mx-auto max-w-[1440px] px-[max(4vw,16px)]">
+        <Label n={e.n} text={e.label} />
+        <h2 className="mt-4">
+          <span className="s-display s-outline block text-[clamp(28px,4.2vw,60px)]">
+            <Kinetic text={e.pre} />
+          </span>
+          <span className="s-display block text-[clamp(52px,10vw,150px)] [--w:120]">
+            <Kinetic text={e.title} stagger={0.05} />
+          </span>
+        </h2>
+        <ScrollWords
+          text={e.intro}
+          className="mt-10 max-w-[52rem] text-[clamp(24px,3vw,44px)] font-bold leading-[1.15] tracking-[-0.03em]"
+        />
+
+        {/* the posing clip opens up from the middle while it scrolls into place */}
+        <div ref={videoRef} className="mt-[12svh]">
+          <motion.div className="relative aspect-[1080/594] overflow-hidden bg-[#111]" style={{ clipPath }}>
+            <motion.div className="absolute inset-0" style={{ scale: videoScale }}>
+              <VideoLoop src={physiqueMp4} poster={physiquePoster} label={e.videoLabel} className="h-full w-full object-cover" />
+            </motion.div>
+          </motion.div>
+        </div>
+
+        <dl className="mt-[10svh] grid grid-cols-2 border-t border-white/12 lg:grid-cols-4">
+          {e.stats.map((st, i) => (
+            <motion.div
+              key={st.l}
+              className="border-b border-white/12 py-6 pr-4 odd:border-r lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0 max-lg:[&:nth-child(even)]:pl-5"
+              initial="h"
+              whileInView="s"
+              viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+              variants={{ h: {}, s: { transition: { delayChildren: i * 0.1 } } }}
+            >
+              <dd className="block overflow-hidden">
+                <motion.span
+                  className="s-display block text-[clamp(44px,6vw,92px)] tabular-nums [--w:104]"
+                  variants={{ h: { y: '105%' }, s: { y: '0%', transition: { duration: 1, ease } } }}
+                >
+                  {st.v}
+                </motion.span>
+              </dd>
+              <motion.dt
+                className="mt-2 text-[14px] font-semibold text-white/55 sm:text-[15px]"
+                variants={{ h: { opacity: 0 }, s: { opacity: 1, transition: { duration: 0.8, delay: 0.25 } } }}
+              >
+                {st.l}
+              </motion.dt>
+            </motion.div>
+          ))}
+        </dl>
+
+        {/* two photos drifting at different speeds */}
+        <div ref={photosRef} className="mx-auto mt-[14svh] grid max-w-[1000px] grid-cols-[1.05fr_1fr] items-end gap-3 sm:gap-6">
+          <motion.div style={{ y: backY }}>
+            <motion.img
+              src={gymBack}
+              alt={e.backAlt}
+              loading="lazy"
+              className="aspect-[900/1812] w-full object-cover"
+              style={{ clipPath: backClip }}
+            />
+          </motion.div>
+          <motion.div className="mb-[18%]" style={{ y: darkY }}>
+            <motion.img
+              src={gymDark}
+              alt={e.darkAlt}
+              loading="lazy"
+              className="aspect-[900/960] w-full object-cover"
+              style={{ clipPath: darkClip }}
+            />
+          </motion.div>
+        </div>
+
+        <WeightScale t={t} />
+      </div>
+    </section>
+  )
+}
+
+/** 70–90 kg ruler: the ticks draw in, then today's range, then a line to the target range. */
+function WeightScale({ t }: { t: SecretDict }) {
+  const sc = t.edzes.scale
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start 85%', 'center 45%'] })
+  const MIN = 70
+  const MAX = 90
+  const pos = (kg: number) => ((kg - MIN) / (MAX - MIN)) * 100
+  const ticks = Array.from({ length: MAX - MIN + 1 }, (_, i) => MIN + i)
+
+  // a little past both ends, so the 70 and 90 labels are not cut in half
+  const tickReveal = useTransform(p, [0, 0.35], [100, -4])
+  const tickClip = useMotionTemplate`inset(0 ${tickReveal}% 0 -4%)`
+  const nowFill = useTransform(p, [0.3, 0.55], [0, 1])
+  const bridge = useTransform(p, [0.55, 0.8], [0, 1])
+  const targetFill = useTransform(p, [0.75, 1], [0, 1])
+  const nowLabel = useTransform(p, [0.4, 0.55], [0, 1])
+  const targetLabel = useTransform(p, [0.85, 1], [0, 1])
+
+  return (
+    <div ref={ref} className="mt-[22svh] pb-[16svh]">
+      <p className="s-narrow text-[13px] text-white/60">{sc.kicker}</p>
+      <h3 className="s-display mt-4 text-[clamp(40px,6vw,92px)] [--w:104]">
+        <Kinetic text={sc.title} />
+      </h3>
+
+      <div className="relative mt-[10svh] select-none">
+        {/* labels above the ranges */}
+        <div className="relative h-16 sm:h-20">
+          <motion.div className="absolute bottom-3 -translate-x-1/2 text-center" style={{ left: `${pos(76)}%`, opacity: nowLabel }}>
+            <span className="s-narrow block text-[11px] text-white/55">{sc.now}</span>
+            <span className="s-display block whitespace-nowrap text-[clamp(20px,2.4vw,32px)] [--w:100]">75–77 <span className="text-[0.55em] text-white/60">{sc.unit}</span></span>
+          </motion.div>
+          <motion.div className="absolute bottom-3 -translate-x-1/2 text-center" style={{ left: `${pos(82.5)}%`, opacity: targetLabel }}>
+            <span className="s-narrow block text-[11px] text-white/55">{sc.target}</span>
+            <span className="s-display block whitespace-nowrap text-[clamp(20px,2.4vw,32px)] [--w:100]">80–85 <span className="text-[0.55em] text-white/60">{sc.unit}</span></span>
+          </motion.div>
+        </div>
+
+        {/* ranges */}
+        <div className="relative h-3">
+          <span aria-hidden className="absolute inset-y-0 left-0 right-0 bg-white/[0.06]" />
+          <motion.span
+            aria-hidden
+            className="absolute inset-y-0 origin-left bg-white"
+            style={{ left: `${pos(75)}%`, width: `${pos(77) - pos(75)}%`, scaleX: nowFill }}
+          />
+          <motion.span
+            aria-hidden
+            className="absolute top-1/2 h-px origin-left bg-white/60"
+            style={{ left: `${pos(77)}%`, width: `${pos(80) - pos(77)}%`, scaleX: bridge }}
+          />
+          <motion.span
+            aria-hidden
+            className="absolute inset-y-0 origin-left border border-white bg-[repeating-linear-gradient(135deg,rgba(255,255,255,.35)_0_2px,transparent_2px_7px)]"
+            style={{ left: `${pos(80)}%`, width: `${pos(85) - pos(80)}%`, scaleX: targetFill }}
+          />
+        </div>
+
+        {/* the ruler */}
+        <motion.div className="relative mt-3 h-10" style={{ clipPath: tickClip }}>
+          {ticks.map((kg) => {
+            const major = kg % 5 === 0
+            return (
+              <span key={kg} className="absolute top-0 -translate-x-1/2" style={{ left: `${pos(kg)}%` }}>
+                <span className={`mx-auto block w-px ${major ? 'h-4 bg-white/70' : 'h-2 bg-white/30'}`} />
+                {major && <span className="mt-1.5 block text-center text-[11px] font-semibold tabular-nums text-white/50">{kg}</span>}
+              </span>
+            )
+          })}
+        </motion.div>
+      </div>
+
+      <motion.p
+        className="mt-12 max-w-[38rem] text-[17px] font-medium leading-relaxed text-white/70 sm:text-[19px]"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+        transition={{ duration: 0.9, ease }}
+      >
+        {sc.note}
+      </motion.p>
+    </div>
+  )
+}
+
+/* ---------------------------------------------------------------- 03 music */
 
 function Music({ t }: { t: SecretDict }) {
   const z = t.zene
@@ -710,7 +902,7 @@ function ArtistZoom({ t }: { t: SecretDict }) {
   )
 }
 
-/* ---------------------------------------------------------------- 03 gaming */
+/* ---------------------------------------------------------------- 04 gaming */
 
 const CHAMP_ART: Record<string, { src: string; style: CSSProperties }> = {
   leblanc: { src: leblanc, style: { height: '106%', left: '50%', translate: '-50% 0' } },
