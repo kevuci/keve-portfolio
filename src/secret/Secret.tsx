@@ -19,7 +19,7 @@ import { useLang } from '../lib/i18n'
 import { closeSecret } from '../lib/secret'
 import { lockScroll, scrollToElement } from '../lib/scroll'
 import { useActiveSection, useFinePointer, useMediaQuery } from '../lib/hooks'
-import { SECRET_CODE, SPOTIFY_PROFILE, secretContent, type SecretDict } from './content'
+import { SECRET_LENGTH, SPOTIFY_PROFILE, checkSecretCode, secretContent, type SecretDict } from './content'
 import { Kinetic, VelocityMarquee, VideoLoop, ease, useScrollSpeed } from './fx'
 
 import motoSit from './media/moto-sit.webp'
@@ -31,8 +31,6 @@ import festivalPoster from './media/festival-poster.webp'
 import challenger from './media/challenger.webp'
 import physiqueMp4 from './media/physique.mp4'
 import physiquePoster from './media/physique-poster.webp'
-import gymBack from './media/gym-back.webp'
-import gymDark from './media/gym-dark.webp'
 import gymShirt from './media/gym-shirt.webp'
 import leblanc from './media/champs/leblanc.webp'
 import katarina from './media/champs/katarina.webp'
@@ -140,15 +138,19 @@ function Gate({ t, onUnlock }: { t: SecretDict; onUnlock: () => void }) {
     }
   }, [])
 
-  const onChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if (state === 'ok') return
-    const v = e.target.value.replace(/\D/g, '').slice(0, 3)
+  const checking = useRef(false)
+  const onChange = async (e: ChangeEvent<HTMLInputElement>) => {
+    if (state === 'ok' || checking.current) return
+    const v = e.target.value.replace(/\D/g, '').slice(0, SECRET_LENGTH)
     setVal(v)
-    if (v.length < 3) {
+    if (v.length < SECRET_LENGTH) {
       if (state === 'wrong') setState('idle')
       return
     }
-    if (v === SECRET_CODE) {
+    checking.current = true
+    const ok = await checkSecretCode(v)
+    checking.current = false
+    if (ok) {
       setState('ok')
       input.current?.blur()
       window.setTimeout(onUnlock, reduced ? 0 : 750)
@@ -159,7 +161,7 @@ function Gate({ t, onUnlock }: { t: SecretDict; onUnlock: () => void }) {
     }
   }
 
-  const active = Math.min(val.length, 2)
+  const active = Math.min(val.length, SECRET_LENGTH - 1)
   return (
     <motion.div
       className="fixed inset-0 z-[60] grid place-items-center px-5"
@@ -191,7 +193,7 @@ function Gate({ t, onUnlock }: { t: SecretDict; onUnlock: () => void }) {
           <Kinetic text={t.gate.title} play delay={0.55} />
         </h2>
 
-        <motion.label animate={shake} className="relative mt-9 flex cursor-text gap-3 sm:gap-4">
+        <motion.label animate={shake} className="relative mt-9 flex cursor-text gap-1.5 sm:gap-2.5">
           <span className="sr-only">{t.gate.input}</span>
           <input
             ref={input}
@@ -200,11 +202,11 @@ function Gate({ t, onUnlock }: { t: SecretDict; onUnlock: () => void }) {
             inputMode="numeric"
             pattern="[0-9]*"
             autoComplete="one-time-code"
-            maxLength={3}
+            maxLength={SECRET_LENGTH}
             aria-describedby="s-gate-msg"
             className="absolute inset-0 z-10 h-full w-full cursor-text opacity-0"
           />
-          {[0, 1, 2].map((i) => {
+          {Array.from({ length: SECRET_LENGTH }, (_, i) => {
             const ch = val[i]
             const ok = state === 'ok'
             const wrong = state === 'wrong'
@@ -212,14 +214,14 @@ function Gate({ t, onUnlock }: { t: SecretDict; onUnlock: () => void }) {
               <motion.span
                 key={i}
                 aria-hidden
-                className={`relative grid h-[84px] w-[66px] place-items-center rounded-2xl border text-[44px] sm:h-[96px] sm:w-[76px] ${
-                  ok ? 'border-white bg-white text-black' : wrong && val.length === 3 ? 'border-white/70 text-white/60' : ch ? 'border-white/60' : 'border-white/20'
+                className={`relative grid h-[clamp(52px,14.5vw,84px)] w-[clamp(32px,10.6vw,58px)] place-items-center rounded-xl border text-[clamp(26px,7.4vw,40px)] sm:rounded-2xl ${
+                  ok ? 'border-white bg-white text-black' : wrong && val.length === SECRET_LENGTH ? 'border-white/70 text-white/60' : ch ? 'border-white/60' : 'border-white/20'
                 }`}
-                animate={ok ? { scale: [1, 1.12, 1], transition: { delay: i * 0.08, duration: 0.45 } } : { scale: 1 }}
-                style={{ transition: `background-color .35s ${i * 0.08}s, color .35s ${i * 0.08}s, border-color .25s` }}
+                animate={ok ? { scale: [1, 1.12, 1], transition: { delay: i * 0.05, duration: 0.45 } } : { scale: 1 }}
+                style={{ transition: `background-color .35s ${i * 0.05}s, color .35s ${i * 0.05}s, border-color .25s` }}
               >
                 <span className="s-display [--w:100]">{ch ?? ''}</span>
-                {!ch && i === active && state !== 'ok' && <span className="s-caret absolute h-9 w-[2px] bg-white" />}
+                {!ch && i === active && state !== 'ok' && <span className="s-caret absolute h-[45%] w-[2px] bg-white" />}
               </motion.span>
             )
           })}
@@ -533,15 +535,10 @@ function Training({ t }: { t: SecretDict }) {
 
   const photosRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress: pp } = useScroll({ target: photosRef, offset: ['start end', 'end start'] })
-  const backY = useTransform(pp, [0, 1], [60, -60])
-  const wideY = useTransform(pp, [0, 1], [90, -40])
-  const darkY = useTransform(pp, [0, 1], [130, -40])
-  const backReveal = useTransform(pp, [0, 0.35], [100, 0])
-  const backClip = useMotionTemplate`inset(${backReveal}% 0 0 0 round 22px)`
-  const wideReveal = useTransform(pp, [0.04, 0.34], [100, 0])
-  const wideClip = useMotionTemplate`inset(0 ${wideReveal}% 0 0 round 22px)`
-  const darkReveal = useTransform(pp, [0.1, 0.45], [100, 0])
-  const darkClip = useMotionTemplate`inset(0 0 ${darkReveal}% 0 round 22px)`
+  const photoY = useTransform(pp, [0, 1], [70, -70])
+  const photoReveal = useTransform(pp, [0.04, 0.38], [100, 0])
+  const photoClip = useMotionTemplate`inset(0 ${photoReveal}% 0 0 round 22px)`
+  const photoScale = useTransform(pp, [0.04, 0.6], [1.16, 1])
 
   return (
     <section id="s-edzes" className="relative pt-[18svh]">
@@ -597,33 +594,15 @@ function Training({ t }: { t: SecretDict }) {
           ))}
         </dl>
 
-        {/* three photos drifting at different speeds; on phones the wide one sits on top */}
-        <div ref={photosRef} className="s-gym-grid mx-auto mt-[14svh] max-w-[1000px]">
-          <motion.div className="[grid-area:back]" style={{ y: backY }}>
-            <motion.img
-              src={gymBack}
-              alt={e.backAlt}
-              loading="lazy"
-              className="aspect-[900/1812] w-full object-cover"
-              style={{ clipPath: backClip }}
-            />
-          </motion.div>
-          <motion.div className="[grid-area:wide]" style={{ y: wideY }}>
+        {/* the photo wipes in from the left, drifts and settles from a slight zoom */}
+        <div ref={photosRef} className="mx-auto mt-[14svh] max-w-[1000px]">
+          <motion.div className="overflow-hidden" style={{ y: photoY, clipPath: photoClip }}>
             <motion.img
               src={gymShirt}
               alt={e.shirtAlt}
               loading="lazy"
               className="aspect-[1400/801] w-full object-cover"
-              style={{ clipPath: wideClip }}
-            />
-          </motion.div>
-          <motion.div className="[grid-area:dark]" style={{ y: darkY }}>
-            <motion.img
-              src={gymDark}
-              alt={e.darkAlt}
-              loading="lazy"
-              className="aspect-[900/960] w-full object-cover"
-              style={{ clipPath: darkClip }}
+              style={{ scale: photoScale }}
             />
           </motion.div>
         </div>

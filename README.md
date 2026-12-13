@@ -50,8 +50,9 @@ Három módon nyílik meg, és ilyenkor az egész oldal kártyaként átfordul:
 - a billentyűzeten begépelve, hogy `keve`,
 - közvetlen linkkel: `tothkevemate.com/#hatoldal`.
 
-Átfordulás után a tartalom elmosva látszik, amíg a látogató be nem írja a kódot: `222`.
-Entert nyomni nem kell, a harmadik számjegy után magától elfogadja. A kód a böngészőben fut, ezért ez játékos zár, nem valódi védelem.
+Átfordulás után a tartalom elmosva látszik, amíg a látogató be nem írja a hétjegyű hozzáférési kódot.
+Entert nyomni nem kell, az utolsó számjegy után magától ellenőrzi. A kód nincs benne a forráskódban: csak a sózott PBKDF2-SHA256 lenyomata (`src/secret/content.ts`).
+Az ellenőrzés a böngészőben fut, és a képek, videók titkosítatlanul vannak a build fájljai között, ezért ez zár, nem valódi védelem.
 
 Visszafelé a „Vissza a portfólióhoz” gomb, az Esc vagy a böngésző Vissza gombja fordítja vissza.
 A hátoldal külön fájlba töltődik, csak akkor, ha valaki megnyitja, így a főoldalt nem lassítja.

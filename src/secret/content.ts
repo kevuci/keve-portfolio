@@ -15,10 +15,10 @@ const hu = {
   gate: {
     label: 'Zárolt tartalom',
     title: 'Személyes oldal.',
-    hint: 'A folytatáshoz add meg a háromjegyű hozzáférési kódot.',
+    hint: 'A folytatáshoz add meg a hozzáférési kódot.',
     wrong: 'Hibás kód. Próbáld újra.',
     ok: 'Hozzáférés megadva.',
-    input: 'Háromjegyű hozzáférési kód',
+    input: 'Hozzáférési kód',
   },
   adrenalin: {
     n: '01',
@@ -78,8 +78,6 @@ const hu = {
       unit: 'kg',
       note: 'A cél nem a puszta tömeg, hanem a minőség: az új kilók izomként érkezzenek, a testzsír pedig maradjon 10% körül.',
     },
-    backAlt: 'Tóth Keve Máté hátulról, kettős bicepszpózban egy edzőteremben',
-    darkAlt: 'Tóth Keve Máté felsőteste alulról fényképezve, félhomályban',
     shirtAlt: 'Tóth Keve Máté edzőpólóban, bicepszpózban egy faburkolatú fal előtt',
   },
   zene: {
@@ -187,10 +185,10 @@ const en: SecretDict = {
   gate: {
     label: 'Locked content',
     title: 'Personal page.',
-    hint: 'Enter the three-digit access code to continue.',
+    hint: 'Enter the access code to continue.',
     wrong: 'Incorrect code. Try again.',
     ok: 'Access granted.',
-    input: 'Three-digit access code',
+    input: 'Access code',
   },
   adrenalin: {
     n: '01',
@@ -250,8 +248,6 @@ const en: SecretDict = {
       unit: 'kg',
       note: 'The goal is quality, not mass: the new kilos should come as muscle, with body fat staying around 10%.',
     },
-    backAlt: 'Keve Máté Tóth from behind, in a double biceps pose in a gym',
-    darkAlt: 'Keve Máté Tóth’s upper body photographed from below in low light',
     shirtAlt: 'Keve Máté Tóth in a training shirt, flexing his biceps in front of a wood-panelled wall',
   },
   zene: {
@@ -345,5 +341,22 @@ const en: SecretDict = {
 
 export const secretContent: Record<Lang, SecretDict> = { hu, en }
 
-export const SECRET_CODE = '222'
+// The access code is never stored in plain text, only as a salted PBKDF2-SHA256 hash.
+export const SECRET_LENGTH = 7
+const SECRET_SALT = 'tothkevemate:hatoldal:v2'
+const SECRET_ITERATIONS = 300_000
+const SECRET_HASH = 'ae35bbaf2278bfcf3697688990c8a3fc7f1d9a0a4ec20804744bcd87a44cf591'
+
+export async function checkSecretCode(code: string): Promise<boolean> {
+  if (code.length !== SECRET_LENGTH || !globalThis.crypto?.subtle) return false
+  const enc = new TextEncoder()
+  const key = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveBits'])
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(SECRET_SALT), iterations: SECRET_ITERATIONS },
+    key,
+    256,
+  )
+  const hex = Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, '0')).join('')
+  return hex === SECRET_HASH
+}
 export const SPOTIFY_PROFILE = 'https://open.spotify.com/user/ujncihpwd4wrkmfarqk8dkqtr'
