@@ -242,7 +242,7 @@ const en = {
     features: [
       { icon: 'swords', title: 'Champ select', text: 'The strongest picks for your lane, counters once your opponent picks, and runes set in one click.' },
       { icon: 'gamepad', title: 'In a match', text: 'Every player’s rank, your lane lead, and a small build for your champion above the minimap.' },
-      { icon: 'chart', title: 'Profile & player search', text: 'Each match compared with the average of your rank, your climb this season, and any player looked up by Riot ID.' },
+      { icon: 'chart', title: 'Profile & player search', text: 'Each match compared with the average of your rank, your climb this season, and any player looked up by Riot ID on any server, with suggestions as you type.' },
       { icon: 'news', title: 'Patch notes & tier list', text: 'League’s updates week by week from Riot, and the best picks for every lane.' },
     ],
     disclaimer:
@@ -521,7 +521,7 @@ const hu: Dict = {
     features: [
       { icon: 'swords', title: 'Hősválasztás', text: 'A legerősebb hősök a sávodra, counter, amint az ellenfeled választott, és rúnák egy kattintással.' },
       { icon: 'gamepad', title: 'Meccs közben', text: 'Minden játékos rangja, a sávelőnyöd, és egy kis build a hősödre a minitérkép fölött.' },
-      { icon: 'chart', title: 'Profil és kereső', text: 'Minden meccsed a rangod átlagához mérve, az idei szezonod görbéje, és bármelyik játékos Riot ID alapján.' },
+      { icon: 'chart', title: 'Profil és kereső', text: 'Minden meccsed a rangod átlagához mérve, az idei szezonod görbéje, és bármelyik játékos Riot ID alapján, bármelyik szerverről, gépelés közbeni javaslatokkal.' },
       { icon: 'news', title: 'Patch notes és tier list', text: 'A League frissítései hetekre bontva a Riottól, és a legjobb hősök minden sávra.' },
     ],
     disclaimer:

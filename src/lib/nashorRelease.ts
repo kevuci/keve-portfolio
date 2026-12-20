@@ -1,8 +1,8 @@
 // A Nashor.gg tools/release.sh írja minden kiadásnál, kézzel ne szerkeszd.
 export default {
-  "version": "0.9.0",
-  "build": 17,
-  "url": "https://www.tothkevemate.com/nashor/Nashor.gg-0.9.0.zip",
-  "signature": "BJIjEYYExdtN4a8/XGynpSngMXjP3vKwMNfaaRyMbUEfiZRjyCwYNRfumNw2Q2ZdjzUeK06QqqlJEh5tX28nBQ==",
-  "size": 5425185
+  "version": "0.9.1",
+  "build": 18,
+  "url": "https://www.tothkevemate.com/nashor/Nashor.gg-0.9.1.zip",
+  "signature": "J6TrDQyq/axkrl4+fX6bkEOO10//1gGuTLnA3sH3GKETGpr3J3TystSsOG04tuIPRZLeWQ1uduTHrl2lnsbLBg==",
+  "size": 5594600
 }
