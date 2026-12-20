@@ -1,0 +1,168 @@
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { ChartLine, Download, FileText, Gamepad2, Newspaper, RefreshCw, ShieldCheck, Swords } from 'lucide-react'
+import { useLang } from '../lib/i18n'
+import { Reveal, SectionHead } from './ui'
+
+/** What the app's update check reads too: tools/release.sh in the Nashor.gg project writes it. */
+type Release = { version: string; url: string; size: number }
+const fallback: Release = { version: '0.8.0', url: 'Nashor.gg-0.8.0.zip', size: 5265210 }
+const base = './nashor/'
+
+function useRelease() {
+  const [r, setR] = useState(fallback)
+  useEffect(() => {
+    fetch(`${base}update.json`, { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((j: Release | null) => j?.version && j.url && setR(j))
+      .catch(() => {})
+  }, [])
+  // always from this site, so a preview deployment downloads its own copy
+  return { ...r, href: base + r.url.split('/').pop() }
+}
+
+const featureIcons = { swords: Swords, gamepad: Gamepad2, chart: ChartLine, news: Newspaper }
+type Shot = 'profile' | 'match' | 'patch' | 'tiers'
+
+export function Nashor() {
+  const { t, lang } = useLang()
+  const n = t.nashor
+  const release = useRelease()
+  const [shot, setShot] = useState<Shot>('profile')
+  const mb = (release.size / 1e6).toLocaleString(lang === 'hu' ? 'hu-HU' : 'en-US', { maximumFractionDigits: 1 })
+
+  return (
+    <section id="nashor" className="band relative bg-bg2">
+      <div className="wrap">
+        <SectionHead label={n.label} title={n.title} intro={n.intro} />
+
+        <div className="grid items-start gap-5 lg:grid-cols-12">
+          {/* the app itself, in a window frame; tabs switch between its screens */}
+          <Reveal className="lg:col-span-8">
+            <figure className="overflow-hidden rounded-2xl border border-rule bg-card">
+              <div role="tablist" aria-label={n.label} className="flex flex-wrap gap-1 border-b border-rule p-2">
+                {n.tabs.map((tab) => {
+                  const on = tab.id === shot
+                  return (
+                    <button
+                      key={tab.id}
+                      role="tab"
+                      aria-selected={on}
+                      aria-controls="nashor-shot"
+                      onClick={() => setShot(tab.id as Shot)}
+                      className={`rounded-full px-4 py-2 text-[14px] font-semibold transition-colors ${on ? 'bg-ink text-bg' : 'text-muted hover:text-ink'}`}
+                    >
+                      {tab.label}
+                    </button>
+                  )
+                })}
+              </div>
+              <div id="nashor-shot" role="tabpanel" className="relative aspect-[1200/756] overflow-hidden bg-[#181b22]">
+                <AnimatePresence initial={false}>
+                  <motion.img
+                    key={`${lang}-${shot}`}
+                    src={`${base}shots/${lang}-${shot}.jpg`}
+                    alt={n.shots[shot]}
+                    width={1200}
+                    height={756}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover object-top"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.35 }}
+                  />
+                </AnimatePresence>
+                {/* the window buttons sit in the gap the app leaves for them */}
+                <span aria-hidden className="absolute left-[1.6%] top-[3.4%] flex gap-[0.6vw] lg:gap-[7px]">
+                  {['#ff5f57', '#febc2e', '#28c840'].map((c) => (
+                    <span key={c} className="size-[1.05vw] max-h-3 max-w-3 min-h-2 min-w-2 rounded-full" style={{ background: c }} />
+                  ))}
+                </span>
+              </div>
+              <figcaption className="px-5 py-3 text-[13px] text-muted">{n.shotNote}</figcaption>
+            </figure>
+          </Reveal>
+
+          <div className="grid gap-5 lg:col-span-4">
+            <Reveal delay={0.1}>
+              <article className="rounded-2xl border border-rule bg-card p-6 sm:p-7">
+                <div className="mb-6 flex items-center gap-4">
+                  <img src={`${base}icon.png`} alt="" width={64} height={64} className="size-16 rounded-[14px]" />
+                  <div>
+                    <h3 className="text-[22px] font-extrabold leading-tight tracking-[-0.01em]">Nashor.gg</h3>
+                    <p className="text-[14px] text-muted">
+                      {n.version} {release.version}
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href={release.href}
+                  download
+                  className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-accent px-7 text-[16px] font-bold text-white transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <Download size={19} strokeWidth={2.4} />
+                  {n.download}
+                </a>
+                <p className="mt-3 text-center text-[13px] text-muted">
+                  {n.needs}, {mb} MB
+                </p>
+                <ul className="mt-6 space-y-3 border-t border-rule pt-5 text-[14px]">
+                  <li className="flex gap-3">
+                    <RefreshCw size={17} className="mt-[3px] shrink-0 text-accent" />
+                    <span>{n.updates}</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <ShieldCheck size={17} className="mt-[3px] shrink-0 text-accent" />
+                    <span>{n.privacy}</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <FileText size={17} className="mt-[3px] shrink-0 text-accent" />
+                    <span>
+                      {n.free}.{' '}
+                      <a href={`${base}terms.txt`} target="_blank" rel="noopener" className="font-semibold underline decoration-rule underline-offset-4 hover:decoration-accent">
+                        {n.terms}
+                      </a>
+                    </span>
+                  </li>
+                </ul>
+              </article>
+            </Reveal>
+
+            <Reveal delay={0.15}>
+              <article className="rounded-2xl border border-rule bg-card p-6 sm:p-7">
+                <h3 className="mb-4 text-[18px] font-bold">{n.installTitle}</h3>
+                <ol className="space-y-4">
+                  {n.steps.map((s, i) => (
+                    <li key={i} className="flex gap-3 text-[14px] leading-relaxed">
+                      <span className="grid size-6 shrink-0 place-items-center rounded-full border border-accent text-[12px] font-bold text-accent">{i + 1}</span>
+                      <span>{s}</span>
+                    </li>
+                  ))}
+                </ol>
+              </article>
+            </Reveal>
+          </div>
+        </div>
+
+        <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {n.features.map((f, i) => {
+            const Icon = featureIcons[f.icon as keyof typeof featureIcons]
+            return (
+              <Reveal as="li" key={f.title} delay={i * 0.08} className="rounded-2xl border border-rule bg-card p-6">
+                <span className="mb-4 grid size-10 place-items-center rounded-xl border border-rule">
+                  <Icon size={19} strokeWidth={2} />
+                </span>
+                <h3 className="mb-1.5 text-[17px] font-bold">{f.title}</h3>
+                <p className="text-[15px] leading-relaxed text-muted">{f.text}</p>
+              </Reveal>
+            )
+          })}
+        </ul>
+
+        <p className="mt-10 max-w-3xl text-[12px] leading-relaxed text-muted">{n.disclaimer}</p>
+      </div>
+    </section>
+  )
+}

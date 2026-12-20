@@ -1,0 +1,110 @@
+Nashor.gg – Terms of use
+Copyright © 2026 Tóth Keve Máté (tothkevemate, aoyin). All rights reserved.
+Author and rights holder: Tóth Keve Máté (tothkevemate, aoyin), dev & CEO
+
+(A magyar változat lejjebb, ugyanebben a fájlban.)
+If the two versions differ, the English one applies.
+
+1. What this covers
+The source code, compiled app, interface design, texts and documentation of Nashor.gg and the
+author's own graphics (the "Software").
+
+2. What you may do
+You may download, install and use the official, unmodified version of the app free of charge for your
+own personal, non-commercial purposes. You do not need to ask for permission for this.
+This permission ends if you break these terms.
+
+3. Not allowed without permission
+Without the rights holder's prior written permission, you may not, for the Software or any part of it:
+- copy it beyond what your own personal use requires,
+- host it, distribute it or share it with others,
+- modify it, adapt it or build it into another product,
+- reverse engineer it, except to the extent the law expressly allows,
+- sell it, rent it or make money from it in any way,
+- release it under another name or with this notice removed,
+- use it to train a machine learning system.
+Exceptions granted by law still apply.
+
+4. Permission for anything else
+Only the rights holder can give it, in writing. It covers only the person and the purpose it was given
+for. Having access to the Software's files or sending money is not permission in itself.
+
+To ask for permission:
+  E-mail:  toth.keve.mate@gmail.com
+  Website: www.tothkevemate.com
+  Discord: aoyin
+  Revolut: @tothkevemate
+
+5. Violations
+Under copyright law, including Act LXXVI of 1999 on Copyright (Hungary), the rights holder may demand
+that the infringement stop, that infringing copies be removed, that gains be surrendered and that
+damages be paid, and may go to court.
+
+6. What does not belong to the rights holder
+League of Legends and the names, champions, images, runes, items and game data of Riot Games,
+including the name and character of Nashor, are the property of Riot Games, Inc. OP.GG's data, images
+published by CommunityDragon and third-party footage in the promotional videos belong to their
+respective owners. The rights holder makes no claim to them, and these terms grant no rights in them.
+
+7. Liability
+The Software is provided as is. To the extent permitted by law, the rights holder gives no warranty
+and is not liable for damage arising from its use.
+
+Nashor.gg isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or
+anyone officially involved in producing or managing Riot Games properties. Riot Games, and all
+associated properties are trademarks or registered trademarks of Riot Games, Inc.
+
+
+------------------------------------------------------------------------------------------------
+
+
+Nashor.gg – Felhasználási feltételek
+Copyright © 2026 Tóth Keve Máté (tothkevemate, aoyin). Minden jog fenntartva.
+Készítő és jogosult: Tóth Keve Máté (tothkevemate, aoyin), dev & CEO
+
+Ha a két változat eltér, az angol érvényes.
+
+1. Mire vonatkozik
+A Nashor.gg forráskódjára, lefordított változatára, felületének tervére, szövegeire,
+dokumentációjára és a készítő saját grafikáira (a továbbiakban: a Szoftver).
+
+2. Amit szabad
+Az app hivatalos, módosítatlan változatát ingyen letöltheted, telepítheted és használhatod saját,
+személyes, nem kereskedelmi célra. Ehhez nem kell engedélyt kérned.
+Ez az engedély megszűnik, ha megszeged ezeket a feltételeket.
+
+3. Engedély nélkül tilos
+A jogosult előzetes, írásos engedélye nélkül a Szoftvert vagy bármely részét tilos
+- másolni azon túl, ami a saját, személyes használathoz kell,
+- letölthetővé tenni, terjeszteni vagy másokkal megosztani,
+- módosítani, átdolgozni vagy más termékbe beépíteni,
+- visszafejteni, kivéve, amennyit a törvény kifejezetten megenged,
+- eladni, bérbe adni vagy bármilyen módon pénzt keresni vele,
+- más néven vagy a jelen jelzés eltávolításával kiadni,
+- gépi tanuló rendszer betanítására felhasználni.
+A törvényben biztosított szabad felhasználás esetei ettől függetlenül érvényesek.
+
+4. Engedély minden másra
+Csak a jogosult adhatja, írásban. Csak annak és csak arra szól, akinek és amire adta.
+Az, hogy valaki hozzájut a Szoftver fájljaihoz vagy pénzt küld, önmagában nem engedély.
+
+Engedélyt itt lehet kérni:
+  E-mail:   toth.keve.mate@gmail.com
+  Weboldal: www.tothkevemate.com
+  Discord:  aoyin
+  Revolut:  @tothkevemate
+
+5. Ha valaki megszegi
+A jogosult a szerzői jogi szabályok, köztük a szerzői jogról szóló 1999. évi LXXVI. törvény
+alapján követelheti a jogsértés abbahagyását, a jogsértő példányok eltávolítását, az elért
+gazdagodás visszatérítését és a kára megtérítését, és bírósághoz fordulhat.
+
+6. Ami nem a jogosulté
+A League of Legends, a Riot Games nevei, hősei, képei, rúnái, tárgyai és játékadatai, köztük
+Nashor neve és alakja, a Riot Games, Inc. tulajdona. Az OP.GG adatai, a CommunityDragon által
+közzétett képek és a bemutató videókban látható külső felvételek a saját jogosultjaikéi.
+A jogosult ezekre nem tart igényt, és ezek a feltételek nem adnak rájuk jogot.
+
+7. Felelősség
+A Szoftver abban az állapotban érhető el, amilyenben van. A jogosult a törvény által megengedett
+mértékig nem vállal érte garanciát, és nem felel a használatából eredő károkért.
