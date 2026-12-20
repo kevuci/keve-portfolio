@@ -1,7 +1,7 @@
 export type Lang = 'hu' | 'en'
-export type SectionId = 'about' | 'service' | 'experience' | 'skills' | 'projects' | 'education' | 'contact'
+export type SectionId = 'about' | 'service' | 'experience' | 'skills' | 'projects' | 'nashor' | 'education' | 'contact'
 
-export const sectionIds: SectionId[] = ['about', 'service', 'experience', 'skills', 'projects', 'education', 'contact']
+export const sectionIds: SectionId[] = ['about', 'service', 'experience', 'skills', 'projects', 'nashor', 'education', 'contact']
 
 export const contact = {
   email: 'toth.keve.mate@gmail.com',
@@ -25,6 +25,7 @@ const en = {
     experience: 'Experience',
     skills: 'Skills',
     projects: 'Projects',
+    nashor: 'Nashor.gg',
     education: 'Education',
     contact: 'Contact',
     menu: 'Menu',
@@ -208,6 +209,45 @@ const en = {
       },
     ] as { kind: 'site' | 'shop' | 'portfolio'; badge: string; name: string; text: string; tags: string[] }[],
   },
+  nashor: {
+    label: 'Nashor.gg',
+    title: 'A League of Legends companion for Mac.',
+    intro: 'My own macOS app, written in Swift. It connects to the League client on your Mac and helps before, during and after every match.',
+    tabs: [
+      { id: 'profile', label: 'Profile' },
+      { id: 'match', label: 'In a match' },
+      { id: 'patch', label: 'Patch notes' },
+      { id: 'tiers', label: 'Tier list' },
+    ],
+    shots: {
+      profile: 'Nashor.gg profile: rank, season chart and stats compared with the average of the rank',
+      match: 'Nashor.gg during a match: both teams with ranks, lane leads and the build for your champion',
+      patch: 'Nashor.gg patch notes: the latest League patch with champion changes as cards',
+      tiers: 'Nashor.gg tier list: the best mid laners with win, pick and ban rates',
+    },
+    shotNote: 'Screenshots with test data.',
+    version: 'Version',
+    download: 'Download for Mac',
+    needs: 'macOS 14 or later, Apple chip',
+    updates: 'Updates itself. New versions install outside champ select and matches, and you can turn this off.',
+    privacy: 'No account or password. Your Riot ID only goes to OP.GG if you turn on older seasons.',
+    free: 'Free for personal use',
+    terms: 'Terms of use',
+    installTitle: 'Installing',
+    steps: [
+      'Open the downloaded file and drag Nashor.gg into your Applications folder.',
+      'Open the app. macOS can’t check the developer, because the app isn’t sold through Apple. Click Done.',
+      'In System Settings, open Privacy & Security, scroll down and click Open Anyway next to Nashor.gg. You only do this once.',
+    ],
+    features: [
+      { icon: 'swords', title: 'Champ select', text: 'The strongest picks for your lane, counters once your opponent picks, and runes set in one click.' },
+      { icon: 'gamepad', title: 'In a match', text: 'Every player’s rank, your lane lead, and a small build for your champion above the minimap.' },
+      { icon: 'chart', title: 'Profile', text: 'Each match compared with the average of your rank, your climb this season and your past ranks.' },
+      { icon: 'news', title: 'Patch notes & tier list', text: 'League’s updates week by week from Riot, and the best picks for every lane.' },
+    ],
+    disclaimer:
+      'Nashor.gg isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.',
+  },
   education: {
     label: 'Education',
     title: 'Education and continuous learning.',
@@ -264,6 +304,7 @@ const hu: Dict = {
     experience: 'Tapasztalat',
     skills: 'Készségek',
     projects: 'Projektek',
+    nashor: 'Nashor.gg',
     education: 'Tanulmányok',
     contact: 'Kapcsolat',
     menu: 'Menü',
@@ -446,6 +487,45 @@ const hu: Dict = {
         tags: ['React', 'TypeScript', 'Tailwind', 'Motion'],
       },
     ],
+  },
+  nashor: {
+    label: 'Nashor.gg',
+    title: 'League of Legends segéd Macre.',
+    intro: 'A saját macOS-appom, Swiftben írtam. Kapcsolódik a Maceden futó League klienshez, és minden meccs előtt, alatt és után segít.',
+    tabs: [
+      { id: 'profile', label: 'Profil' },
+      { id: 'match', label: 'Meccs közben' },
+      { id: 'patch', label: 'Patch notes' },
+      { id: 'tiers', label: 'Tier list' },
+    ],
+    shots: {
+      profile: 'A Nashor.gg profil: rang, szezongörbe és a rang átlagához mért statisztikák',
+      match: 'A Nashor.gg meccs közben: a két csapat rangokkal, a sávelőnyök és a hősöd buildje',
+      patch: 'A Nashor.gg patch notes: a legutóbbi League patch, a hősök változásai kártyákon',
+      tiers: 'A Nashor.gg tier list: a legjobb középső hősök nyerési, választási és tiltási aránnyal',
+    },
+    shotNote: 'Képernyőképek tesztadatokkal.',
+    version: 'Verzió',
+    download: 'Letöltés Macre',
+    needs: 'macOS 14 vagy újabb, Apple chip',
+    updates: 'Magától frissül. Az új verzió hősválasztáson és meccsen kívül települ, és ez kikapcsolható.',
+    privacy: 'Nem kell fiók vagy jelszó. A Riot ID-d csak akkor megy az OP.GG-nek, ha bekapcsolod a régebbi szezonokat.',
+    free: 'Személyes használatra ingyenes',
+    terms: 'Felhasználási feltételek',
+    installTitle: 'Telepítés',
+    steps: [
+      'Nyisd meg a letöltött fájlt, és húzd a Nashor.gg-t az Alkalmazások mappába.',
+      'Nyisd meg az appot. A macOS nem tudja ellenőrizni a fejlesztőt, mert az app nem az Apple-ön keresztül érhető el. Kattints a Kész gombra.',
+      'A Rendszerbeállításokban nyisd meg az Adatvédelem és biztonság részt, görgess le, és a Nashor.gg mellett kattints a Megnyitás mégis gombra. Ezt csak egyszer kell.',
+    ],
+    features: [
+      { icon: 'swords', title: 'Hősválasztás', text: 'A legerősebb hősök a sávodra, counter, amint az ellenfeled választott, és rúnák egy kattintással.' },
+      { icon: 'gamepad', title: 'Meccs közben', text: 'Minden játékos rangja, a sávelőnyöd, és egy kis build a hősödre a minitérkép fölött.' },
+      { icon: 'chart', title: 'Profil', text: 'Minden meccsed a rangod átlagához mérve, az idei szezonod görbéje és a korábbi rangjaid.' },
+      { icon: 'news', title: 'Patch notes és tier list', text: 'A League frissítései hetekre bontva a Riottól, és a legjobb hősök minden sávra.' },
+    ],
+    disclaimer:
+      'Nashor.gg isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.',
   },
   education: {
     label: 'Tanulmányok',

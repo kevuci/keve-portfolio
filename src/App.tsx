@@ -10,6 +10,7 @@ import { Service } from './components/Service'
 import { Experience } from './components/Experience'
 import { Skills } from './components/Skills'
 import { Projects } from './components/Projects'
+import { Nashor } from './components/Nashor'
 import { Education } from './components/Education'
 import { Contact } from './components/Contact'
 import { Preloader } from './components/Preloader'
@@ -79,6 +80,7 @@ export default function App() {
             <Experience />
             <Skills />
             <Projects />
+            <Nashor />
             <Education />
             <Contact />
           </main>
