@@ -1,25 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ChartLine, Download, FileText, Gamepad2, Newspaper, RefreshCw, ShieldCheck, Swords } from 'lucide-react'
 import { useLang } from '../lib/i18n'
+import latest from '../lib/nashorRelease'
 import { Reveal, SectionHead } from './ui'
 
-/** What the app's update check reads too: tools/release.sh in the Nashor.gg project writes it. */
-type Release = { version: string; url: string; size: number }
-const fallback: Release = { version: '0.8.0', url: 'Nashor.gg-0.8.0.zip', size: 5265210 }
+/** The newest release. tools/release.sh in the Nashor.gg project writes nashorRelease.ts and public/nashor/update.json,
+ * which installed apps check for updates. The file is always taken from this site, so a preview deployment downloads its own copy. */
 const base = './nashor/'
-
-function useRelease() {
-  const [r, setR] = useState(fallback)
-  useEffect(() => {
-    fetch(`${base}update.json`, { cache: 'no-cache' })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((j: Release | null) => j?.version && j.url && setR(j))
-      .catch(() => {})
-  }, [])
-  // always from this site, so a preview deployment downloads its own copy
-  return { ...r, href: base + r.url.split('/').pop() }
-}
+const release = { ...latest, href: base + latest.url.split('/').pop() }
 
 const featureIcons = { swords: Swords, gamepad: Gamepad2, chart: ChartLine, news: Newspaper }
 type Shot = 'profile' | 'match' | 'patch' | 'tiers'
@@ -27,7 +16,6 @@ type Shot = 'profile' | 'match' | 'patch' | 'tiers'
 export function Nashor() {
   const { t, lang } = useLang()
   const n = t.nashor
-  const release = useRelease()
   const [shot, setShot] = useState<Shot>('profile')
   const mb = (release.size / 1e6).toLocaleString(lang === 'hu' ? 'hu-HU' : 'en-US', { maximumFractionDigits: 1 })
 
