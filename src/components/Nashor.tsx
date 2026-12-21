@@ -6,9 +6,10 @@ import latest from '../lib/nashorRelease'
 import { Reveal, SectionHead } from './ui'
 
 /** The newest release. tools/release.sh in the Nashor.gg project writes nashorRelease.ts and public/nashor/update.json,
- * which installed apps check for updates. The file is always taken from this site, so a preview deployment downloads its own copy. */
+ * which installed apps check for updates. New users download the installer (the DMG); installed apps update from the zip.
+ * The file is always taken from this site, so a preview deployment downloads its own copy. */
 const base = './nashor/'
-const release = { ...latest, href: base + latest.url.split('/').pop() }
+const release = { ...latest, href: base + latest.dmg.split('/').pop(), size: latest.dmgSize }
 
 const featureIcons = { swords: Swords, gamepad: Gamepad2, chart: ChartLine, news: Newspaper }
 type Shot = 'profile' | 'match' | 'patch' | 'tiers'
@@ -17,6 +18,7 @@ export function Nashor() {
   const { t, lang } = useLang()
   const n = t.nashor
   const [shot, setShot] = useState<Shot>('profile')
+  const [agreed, setAgreed] = useState(false)
   const mb = (release.size / 1e6).toLocaleString(lang === 'hu' ? 'hu-HU' : 'en-US', { maximumFractionDigits: 1 })
 
   return (
@@ -85,16 +87,36 @@ export function Nashor() {
                     </p>
                   </div>
                 </div>
+                {/* the download only starts once the terms are accepted; the installer asks again when it opens */}
+                <label className="mb-4 flex cursor-pointer items-start gap-3 text-[14px] leading-snug">
+                  <input
+                    type="checkbox"
+                    checked={agreed}
+                    onChange={(e) => setAgreed(e.target.checked)}
+                    className="mt-px size-[18px] shrink-0 cursor-pointer accent-accent"
+                  />
+                  <span>
+                    {n.agree[0]}
+                    <a href={`${base}terms.txt`} target="_blank" rel="noopener" className="font-semibold underline decoration-rule underline-offset-4 hover:decoration-accent">
+                      {n.agree[1]}
+                    </a>
+                    {n.agree[2]}
+                  </span>
+                </label>
                 <a
-                  href={release.href}
-                  download
-                  className="inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-accent px-7 text-[16px] font-bold text-white transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                  href={agreed ? release.href : undefined}
+                  download={agreed || undefined}
+                  role="link"
+                  aria-disabled={!agreed}
+                  className={`inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-accent px-7 text-[16px] font-bold text-white transition ${
+                    agreed ? 'hover:scale-[1.02] active:scale-[0.98]' : 'cursor-not-allowed opacity-40'
+                  }`}
                 >
                   <Download size={19} strokeWidth={2.4} />
                   {n.download}
                 </a>
-                <p className="mt-3 text-center text-[13px] text-muted">
-                  {n.needs}, {mb} MB
+                <p className="mt-3 text-center text-[13px] text-muted" aria-live="polite">
+                  {agreed ? `${n.needs}, ${mb} MB` : n.agreeFirst}
                 </p>
                 <ul className="mt-6 space-y-3 border-t border-rule pt-5 text-[14px]">
                   <li className="flex gap-3">
