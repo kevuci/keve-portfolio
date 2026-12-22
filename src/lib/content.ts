@@ -187,6 +187,29 @@ const en = {
     intro: 'Highlights from client work and my own projects.',
     items: [
       {
+        kind: 'nashor',
+        badge: 'Own app · macOS',
+        name: 'Nashor.gg',
+        text: 'A League of Legends companion for Mac, written in Swift. It connects to the League client and helps in champ select, during the match and after it. Downloadable, and it updates itself.',
+        tags: ['Swift', 'macOS', 'Auto-update'],
+        href: 'nashor',
+        cta: 'Details and download',
+      },
+      {
+        kind: 'fuel',
+        badge: 'Own app · AI',
+        name: 'FuelGen',
+        text: 'An AI fitness and nutrition app that installs on iPhone straight from the browser. Meals by search, barcode or photo, calories and macros, workouts, records and progress photos, with an AI coach that reviews the day.',
+        tags: ['JavaScript', 'PWA', 'Firebase', 'Claude API'],
+      },
+      {
+        kind: 'island',
+        badge: 'Own app · macOS',
+        name: 'Szigetek',
+        text: 'A Dynamic Island-style split menu for the Mac menu bar. Fully responsive, with automatic dark mode, a night mode and plenty of extras.',
+        tags: ['macOS', 'Menu bar', 'Dark and night mode'],
+      },
+      {
         kind: 'site',
         badge: 'Client work',
         name: 'Company website',
@@ -207,7 +230,15 @@ const en = {
         text: 'My own site showcasing finished projects and frontend skills. You are looking at its newest version.',
         tags: ['React', 'TypeScript', 'Tailwind', 'Motion'],
       },
-    ] as { kind: 'site' | 'shop' | 'portfolio'; badge: string; name: string; text: string; tags: string[] }[],
+    ] as {
+      kind: 'nashor' | 'fuel' | 'island' | 'site' | 'shop' | 'portfolio'
+      badge: string
+      name: string
+      text: string
+      tags: string[]
+      href?: string
+      cta?: string
+    }[],
   },
   nashor: {
     label: 'Nashor.gg',
@@ -475,6 +506,29 @@ const hu: Dict = {
     title: 'Amiket építettem.',
     intro: 'Kiemelt munkák ügyfeleknek és saját projektekből.',
     items: [
+      {
+        kind: 'nashor',
+        badge: 'Saját app · macOS',
+        name: 'Nashor.gg',
+        text: 'League of Legends segédprogram Macre, Swiftben írtam. Kapcsolódik a League klienshez, és segít a hősválasztásnál, a meccs alatt és utána. Letölthető, és magától frissül.',
+        tags: ['Swift', 'macOS', 'Automatikus frissítés'],
+        href: 'nashor',
+        cta: 'Részletek és letöltés',
+      },
+      {
+        kind: 'fuel',
+        badge: 'Saját app · AI',
+        name: 'FuelGen',
+        text: 'Mesterséges intelligenciával működő fitnesz- és táplálkozásapp, ami böngészőből telepíthető iPhone-ra. Étkezések kereséssel, vonalkóddal vagy fotóval, kalória és makrók, edzések, rekordok és haladásfotók, a napot pedig egy AI coach értékeli.',
+        tags: ['JavaScript', 'PWA', 'Firebase', 'Claude API'],
+      },
+      {
+        kind: 'island',
+        badge: 'Saját app · macOS',
+        name: 'Szigetek',
+        text: 'Dynamic Island stílusú, kettéosztott menü a Mac menüsorához. Teljesen reszponzív, automatikus sötét móddal, éjszakai móddal és sok extrával.',
+        tags: ['macOS', 'Menüsor', 'Sötét és éjszakai mód'],
+      },
       {
         kind: 'site',
         badge: 'Ügyfélmunka',
