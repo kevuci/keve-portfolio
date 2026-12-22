@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChartLine, Download, FileText, Gamepad2, Newspaper, RefreshCw, ShieldCheck, Swords } from 'lucide-react'
+import { ChartLine, Download, FileText, Flag, Gamepad2, Newspaper, RefreshCw, Search, ShieldCheck, Swords } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import latest from '../lib/nashorRelease'
 import { Reveal, SectionHead } from './ui'
@@ -11,8 +11,8 @@ import { Reveal, SectionHead } from './ui'
 const base = './nashor/'
 const release = { ...latest, href: base + latest.dmg.split('/').pop(), size: latest.dmgSize }
 
-const featureIcons = { swords: Swords, gamepad: Gamepad2, chart: ChartLine, news: Newspaper }
-type Shot = 'profile' | 'match' | 'patch' | 'tiers'
+const featureIcons = { swords: Swords, gamepad: Gamepad2, recap: Flag, chart: ChartLine, search: Search, news: Newspaper }
+type Shot = 'profile' | 'draft' | 'match' | 'recap' | 'champion' | 'tiers' | 'patch'
 
 export function Nashor() {
   const { t, lang } = useLang()
@@ -47,14 +47,14 @@ export function Nashor() {
                   )
                 })}
               </div>
-              <div id="nashor-shot" role="tabpanel" className="relative aspect-[1200/756] overflow-hidden bg-[#181b22]">
+              <div id="nashor-shot" role="tabpanel" className="relative aspect-[1200/756] overflow-hidden bg-[#181b22] [container-type:inline-size]">
                 <AnimatePresence initial={false}>
                   <motion.img
                     key={`${lang}-${shot}`}
                     src={`${base}shots/${lang}-${shot}.jpg`}
                     alt={n.shots[shot]}
-                    width={1200}
-                    height={756}
+                    width={1600}
+                    height={1008}
                     loading="lazy"
                     decoding="async"
                     className="absolute inset-0 h-full w-full object-cover object-top"
@@ -64,10 +64,10 @@ export function Nashor() {
                     transition={{ duration: 0.35 }}
                   />
                 </AnimatePresence>
-                {/* the window buttons sit in the gap the app leaves for them */}
-                <span aria-hidden className="absolute left-[1.6%] top-[3.4%] flex gap-[0.6vw] lg:gap-[7px]">
+                {/* the window buttons sit in the gap the app leaves for them, and scale with the screenshot */}
+                <span aria-hidden className="absolute left-[1.6cqw] top-[3.44%] flex -translate-y-1/2 gap-[0.65cqw]">
                   {['#ff5f57', '#febc2e', '#28c840'].map((c) => (
-                    <span key={c} className="size-[1.05vw] max-h-3 max-w-3 min-h-2 min-w-2 rounded-full" style={{ background: c }} />
+                    <span key={c} className="size-[1.05cqw] rounded-full" style={{ background: c }} />
                   ))}
                 </span>
               </div>
@@ -156,7 +156,7 @@ export function Nashor() {
           </div>
         </div>
 
-        <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {n.features.map((f, i) => {
             const Icon = featureIcons[f.icon as keyof typeof featureIcons]
             return (
