@@ -268,8 +268,8 @@ const en = {
     },
     video: {
       play: 'Play the demo video',
-      label: 'Nashor.gg demo video, 40 seconds',
-      note: 'Nashor.gg in 40 seconds. The players are made up. Game footage: Riot Games. Music: “Action Strike” by Rafael Krux (CC0).',
+      label: 'Nashor.gg demo video, 48 seconds',
+      note: 'Nashor.gg in 48 seconds. The players are made up. Game footage: Riot Games. Music: “Action Strike” by Rafael Krux (CC0).',
     },
     shotNote: 'Screenshots with test data. Game footage in Highlights: Riot Games.',
     version: 'Version',
@@ -591,8 +591,8 @@ const hu: Dict = {
     },
     video: {
       play: 'A bemutató videó lejátszása',
-      label: 'A Nashor.gg bemutató videója, 40 másodperc',
-      note: 'A Nashor.gg 40 másodpercben. A játékosok kitaláltak. Játékfelvételek: Riot Games. Zene: „Action Strike”, Rafael Krux (CC0).',
+      label: 'A Nashor.gg bemutató videója, 48 másodperc',
+      note: 'A Nashor.gg 48 másodpercben. A játékosok kitaláltak. Játékfelvételek: Riot Games. Zene: „Action Strike”, Rafael Krux (CC0).',
     },
     shotNote: 'Képernyőképek tesztadatokkal. A Highlights játékfelvétele: Riot Games.',
     version: 'Verzió',
