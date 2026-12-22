@@ -235,6 +235,7 @@ export function Nav() {
                 })}
               </ul>
               <motion.div
+                data-nosnippet=""
                 className="mt-auto space-y-3 pt-8 text-[15px]"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}

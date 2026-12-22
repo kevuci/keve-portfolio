@@ -84,46 +84,49 @@ export function Contact() {
               {c.text}
             </Reveal>
 
+            {/* data-nosnippet: Google may not quote these details in its snippets or AI Overviews */}
             <Reveal delay={0.2} className="mt-10 border-t border-band-rule">
-              <Row icon={<Mail size={18} />} label={c.labels.email}>
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <a href={`mailto:${contact.email}`} className="break-all underline-offset-4 hover:underline">
-                    {contact.email}
+              <div data-nosnippet="">
+                <Row icon={<Mail size={18} />} label={c.labels.email}>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                    <a href={`mailto:${contact.email}`} className="break-all underline-offset-4 hover:underline">
+                      {contact.email}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={onCopy}
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-band-rule px-3 text-[13px] font-semibold text-band-muted transition-colors hover:border-band-ink hover:text-band-ink"
+                    >
+                      {copied ? <Check size={14} className="text-[#8aa4ff]" /> : <Copy size={14} />}
+                      <span aria-live="polite">{copied ? c.copied : c.copy}</span>
+                    </button>
+                  </div>
+                </Row>
+                <Row icon={<Phone size={18} />} label={c.labels.phone}>
+                  <a href={contact.phoneHref} className="whitespace-nowrap underline-offset-4 hover:underline">
+                    {contact.phone}
                   </a>
-                  <button
-                    type="button"
-                    onClick={onCopy}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-band-rule px-3 text-[13px] font-semibold text-band-muted transition-colors hover:border-band-ink hover:text-band-ink"
-                  >
-                    {copied ? <Check size={14} className="text-[#8aa4ff]" /> : <Copy size={14} />}
-                    <span aria-live="polite">{copied ? c.copied : c.copy}</span>
-                  </button>
-                </div>
-              </Row>
-              <Row icon={<Phone size={18} />} label={c.labels.phone}>
-                <a href={contact.phoneHref} className="whitespace-nowrap underline-offset-4 hover:underline">
-                  {contact.phone}
-                </a>
-              </Row>
-              <Row icon={<LinkedInIcon size={17} />} label={c.labels.linkedin}>
-                <a href={contact.linkedin} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
-                  {contact.linkedinLabel}
-                  <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
-              </Row>
-              <Row icon={<MapPin size={18} />} label={c.labels.location}>
-                {c.location}
-              </Row>
-              <Row icon={<FileText size={18} />} label={c.labels.cv}>
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <a href={contact.cv} target="_blank" rel="noopener" className={cvLink}>
-                    <ArrowUpRight size={15} /> {c.cvOpen}
+                </Row>
+                <Row icon={<LinkedInIcon size={17} />} label={c.labels.linkedin}>
+                  <a href={contact.linkedin} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 underline-offset-4 hover:underline">
+                    {contact.linkedinLabel}
+                    <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
-                  <a href={contact.cv} download={contact.cvFile} className={cvLink}>
-                    <Download size={15} /> {c.cvDownload}
-                  </a>
-                </div>
-              </Row>
+                </Row>
+                <Row icon={<MapPin size={18} />} label={c.labels.location}>
+                  {c.location}
+                </Row>
+                <Row icon={<FileText size={18} />} label={c.labels.cv}>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <a href={contact.cv} target="_blank" rel="noopener" className={cvLink}>
+                      <ArrowUpRight size={15} /> {c.cvOpen}
+                    </a>
+                    <a href={contact.cv} download={contact.cvFile} className={cvLink}>
+                      <Download size={15} /> {c.cvDownload}
+                    </a>
+                  </div>
+                </Row>
+              </div>
             </Reveal>
           </div>
 

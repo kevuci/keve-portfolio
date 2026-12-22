@@ -18,6 +18,9 @@ npm run build    # éles build a dist/ mappába
 Töltsd fel a mappát egy GitHub repóba, és importáld a Vercelen.
 A Vercel magától felismeri a Vite-ot (Build: `npm run build`, Output: `dist`).
 
+A `vercel.json` csak fejléceket állít: az önéletrajz PDF-je és a Nashor.gg feltételei `noindex`, így nem kerülnek be a Google-találatok közé.
+Az elérhetőségek (e-mail, telefon, LinkedIn, helyszín) `data-nosnippet` jelölést kaptak, ezért Google nem idézheti őket a találatok leírásában és az AI-összefoglalókban.
+
 ## Hol mit szerkessz
 
 - **Szövegek (HU és EN):** `src/lib/content.ts`, minden tartalom egy helyen
