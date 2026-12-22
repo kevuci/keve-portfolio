@@ -262,6 +262,11 @@ const en = {
       patch: 'Nashor.gg patch notes: the latest League patch with champion changes as cards',
       tiers: 'Nashor.gg tier list: the best mid laners with win, pick and ban rates',
     },
+    video: {
+      play: 'Play the demo video',
+      label: 'Nashor.gg demo video, 40 seconds',
+      note: 'Nashor.gg in 40 seconds. The players are made up. Game footage: Riot Games. Music: “Action Strike” by Rafael Krux (CC0).',
+    },
     shotNote: 'Screenshots with test data.',
     version: 'Version',
     download: 'Download for Mac',
@@ -287,7 +292,7 @@ const en = {
       { icon: 'news', title: 'Tier list & patch notes', text: 'The best picks for every lane, a page for each champion with build, runes and matchups, and League’s updates week by week from Riot.' },
     ],
     disclaimer:
-      'Nashor.gg isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.',
+      'Nashor.gg isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Nashor.gg was created under Riot Games’ “Legal Jibber Jabber” policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.',
   },
   education: {
     label: 'Education',
@@ -574,6 +579,11 @@ const hu: Dict = {
       patch: 'A Nashor.gg patch notes: a legutóbbi League patch, a hősök változásai kártyákon',
       tiers: 'A Nashor.gg tier list: a legjobb középső hősök nyerési, választási és tiltási aránnyal',
     },
+    video: {
+      play: 'A bemutató videó lejátszása',
+      label: 'A Nashor.gg bemutató videója, 40 másodperc',
+      note: 'A Nashor.gg 40 másodpercben. A játékosok kitaláltak. Játékfelvételek: Riot Games. Zene: „Action Strike”, Rafael Krux (CC0).',
+    },
     shotNote: 'Képernyőképek tesztadatokkal.',
     version: 'Verzió',
     download: 'Letöltés Macre',
@@ -599,7 +609,7 @@ const hu: Dict = {
       { icon: 'news', title: 'Tier list és patch notes', text: 'A legjobb hősök minden sávra, mindegyiknek saját oldala builddel, rúnákkal és ellenfelekkel, és a League frissítései hetekre bontva a Riottól.' },
     ],
     disclaimer:
-      'Nashor.gg isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.',
+      'Nashor.gg isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Nashor.gg was created under Riot Games’ “Legal Jibber Jabber” policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.',
   },
   education: {
     label: 'Tanulmányok',

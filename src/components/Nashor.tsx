@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChartLine, Download, FileText, Flag, Gamepad2, Newspaper, RefreshCw, Search, ShieldCheck, Swords } from 'lucide-react'
+import { ChartLine, Download, FileText, Flag, Gamepad2, Newspaper, Play, RefreshCw, Search, ShieldCheck, Swords } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import latest from '../lib/nashorRelease'
 import { Reveal, SectionHead } from './ui'
@@ -14,6 +14,40 @@ const release = { ...latest, href: base + latest.dmg.split('/').pop(), size: lat
 const featureIcons = { swords: Swords, gamepad: Gamepad2, recap: Flag, chart: ChartLine, search: Search, news: Newspaper }
 type Shot = 'profile' | 'draft' | 'match' | 'recap' | 'champion' | 'tiers' | 'patch'
 
+/** The demo video, in the language of the page. Nothing but the poster loads until it is played. */
+function Demo() {
+  const { t, lang } = useLang()
+  const v = t.nashor.video
+  const video = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+
+  return (
+    <figure className="overflow-hidden rounded-2xl border border-rule bg-card">
+      <div className="relative aspect-video bg-[#181b22]">
+        <video
+          ref={video}
+          src={`${base}video/${lang}.mp4`}
+          poster={`${base}video/${lang}.jpg`}
+          aria-label={v.label}
+          controls={started}
+          preload="none"
+          playsInline
+          onPlay={() => setStarted(true)}
+          className="absolute inset-0 h-full w-full"
+        />
+        {!started && (
+          <button type="button" aria-label={v.play} onClick={() => void video.current?.play()} className="group absolute inset-0 grid cursor-pointer place-items-end p-4 sm:p-8">
+            <span className="grid size-14 place-items-center rounded-full bg-accent text-white transition-transform group-hover:scale-110 sm:size-20">
+              <Play className="size-6 translate-x-[8%] sm:size-8" fill="currentColor" strokeWidth={0} />
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="px-5 py-3 text-[13px] text-muted">{v.note}</figcaption>
+    </figure>
+  )
+}
+
 export function Nashor() {
   const { t, lang } = useLang()
   const n = t.nashor
@@ -25,6 +59,10 @@ export function Nashor() {
     <section id="nashor" className="band relative bg-bg2">
       <div className="wrap">
         <SectionHead label={n.label} title={n.title} intro={n.intro} />
+
+        <Reveal className="mb-5">
+          <Demo key={lang} />
+        </Reveal>
 
         <div className="grid items-start gap-5 lg:grid-cols-12">
           {/* the app itself, in a window frame; tabs switch between its screens */}
