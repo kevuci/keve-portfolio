@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ChartLine, Download, FileText, Flag, Gamepad2, Newspaper, Play, RefreshCw, Search, ShieldCheck, Swords } from 'lucide-react'
+import { ChartLine, Clapperboard, Download, FileText, Flag, Gamepad2, Joystick, Newspaper, Play, RefreshCw, Search, ShieldCheck, Swords } from 'lucide-react'
 import { useLang } from '../lib/i18n'
 import latest from '../lib/nashorRelease'
 import { Reveal, SectionHead } from './ui'
@@ -11,8 +11,8 @@ import { Reveal, SectionHead } from './ui'
 const base = './nashor/'
 const release = { ...latest, href: base + latest.dmg.split('/').pop(), size: latest.dmgSize }
 
-const featureIcons = { swords: Swords, gamepad: Gamepad2, recap: Flag, chart: ChartLine, search: Search, news: Newspaper }
-type Shot = 'profile' | 'draft' | 'match' | 'recap' | 'champion' | 'tiers' | 'patch'
+const featureIcons = { swords: Swords, gamepad: Gamepad2, recap: Flag, chart: ChartLine, search: Search, news: Newspaper, clip: Clapperboard, game: Joystick }
+type Shot = 'profile' | 'draft' | 'match' | 'recap' | 'highlights' | 'champion' | 'tiers' | 'patch' | 'game'
 
 /** The demo video, in the language of the page. Nothing but the poster loads until it is played. */
 function Demo() {
@@ -194,7 +194,7 @@ export function Nashor() {
           </div>
         </div>
 
-        <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {n.features.map((f, i) => {
             const Icon = featureIcons[f.icon as keyof typeof featureIcons]
             return (

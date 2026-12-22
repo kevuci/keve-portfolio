@@ -1,10 +1,10 @@
 // A Nashor.gg tools/release.sh írja minden kiadásnál, kézzel ne szerkeszd.
 export default {
-  "version": "0.11.0",
-  "build": 22,
-  "url": "https://www.tothkevemate.com/nashor/Nashor.gg-0.11.0.zip",
-  "signature": "mLG9BQLbdmKDbneVbWy4h3hEeV8hXmf0uUvLrXF/h6o2O+ciViK+SIq41EbIsDd52kyfIGNa+eb0EqhWDpMHDA==",
-  "size": 6676666,
-  "dmg": "https://www.tothkevemate.com/nashor/Nashor.gg-0.11.0.dmg",
-  "dmgSize": 9934274
+  "version": "0.12.0",
+  "build": 23,
+  "url": "https://www.tothkevemate.com/nashor/Nashor.gg-0.12.0.zip",
+  "signature": "tGJ1rHAIAzQUTWdC9dzzq8asjXxfkFpZKkzbJtP/8X2GjkajttBLgWZoyL2QuaCPn6h8JQ9bxMiV+nOGRLfPDg==",
+  "size": 7115867,
+  "dmg": "https://www.tothkevemate.com/nashor/Nashor.gg-0.12.0.dmg",
+  "dmgSize": 10356501
 }
