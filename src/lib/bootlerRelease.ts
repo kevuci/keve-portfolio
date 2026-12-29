@@ -1,9 +1,18 @@
 // A Bootler Tools/kiadas.sh írja minden kiadásnál, kézzel ne szerkeszd.
 export default {
-  "version": "8.5.1",
-  "dmg": "Bootler-8.5.1.dmg",
-  "dmgSize": 9266918,
+  "version": "8.5.3",
+  "dmg": "Bootler-8.5.3.dmg",
+  "dmgSize": 9293095,
   "news": [
+    {
+      "version": "8.5.3",
+      "date": "2026-12-29",
+      "title": "Copy text from tables and tiny print",
+      "items": [
+        "Copy Text from Screen now reads tiny, blurry and pixelated text too.",
+        "Copy Text from Screen now reads numbers and words inside table cells, and keeps the rows. Paste them straight into a spreadsheet."
+      ]
+    },
     {
       "version": "8.5.1",
       "date": "2026-12-29",

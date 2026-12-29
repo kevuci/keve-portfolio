@@ -1,5 +1,12 @@
 /** Hungarian version of the release notes; the English ones come with every release in bootlerRelease.ts. */
 export const hu: Record<string, { title: string; items: string[] }> = {
+  '8.5.3': {
+    title: 'Szöveg táblázatból és apró betűből',
+    items: [
+      'A szövegkimásoló már az apró, elmosott és pixeles szöveget is kiolvassa.',
+      'A táblázatok celláiban lévő számokat és szavakat is olvassa, és megtartja a sorokat. Egyből beillesztheted egy táblázatkezelőbe.',
+    ],
+  },
   '8.5.1': {
     title: 'Nyugodtabb Claude-fény',
     items: [

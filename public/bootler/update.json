@@ -1,10 +1,19 @@
 {
-  "version": "8.5.1",
-  "url": "https://www.tothkevemate.com/bootler/Bootler-8.5.1.zip",
-  "signature": "EwVDuUW8/NJGxpQwgM+pwF0VBcvJOOEV/ESJrknJvrOw7bbYDTmtJ1kzl2Des5WqFxKsUlG5NtAT70FBGjHoDA==",
-  "size": 8587816,
+  "version": "8.5.3",
+  "url": "https://www.tothkevemate.com/bootler/Bootler-8.5.3.zip",
+  "signature": "02W4QB+W/EOhppHfmrA2xaW/hhhmduHr9kz33rNWk9gYsinTAzSYon7khlrP09mVSRwCwjbmPl/lH46W46ZNDA==",
+  "size": 8606873,
   "minSystem": "27.0",
   "news": [
+    {
+      "version": "8.5.3",
+      "date": "2026-12-29",
+      "title": "Copy text from tables and tiny print",
+      "items": [
+        "Copy Text from Screen now reads tiny, blurry and pixelated text too.",
+        "Copy Text from Screen now reads numbers and words inside table cells, and keeps the rows. Paste them straight into a spreadsheet."
+      ]
+    },
     {
       "version": "8.5.1",
       "date": "2026-12-29",
