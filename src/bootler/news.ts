@@ -1,5 +1,12 @@
 /** Hungarian version of the release notes; the English ones come with every release in bootlerRelease.ts. */
 export const hu: Record<string, { title: string; items: string[] }> = {
+  '8.5.1': {
+    title: 'Nyugodtabb Claude-fény',
+    items: [
+      'A narancs fény végig kint marad, amíg a Claude dolgozik, akkor is, ha épp őt nézed, és appváltáskor sem ugrik.',
+      'Boolight: az egér mozgatása már nem viszi lejjebb a kijelölést. Lépkedni a nyilakkal lehet, vagy egyszerűen kattints.',
+    ],
+  },
   '8.5': {
     title: 'Frissítések és búcsú az appoktól',
     items: [

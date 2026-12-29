@@ -1,9 +1,18 @@
 // A Bootler Tools/kiadas.sh írja minden kiadásnál, kézzel ne szerkeszd.
 export default {
-  "version": "8.5",
-  "dmg": "Bootler-8.5.dmg",
-  "dmgSize": 9261245,
+  "version": "8.5.1",
+  "dmg": "Bootler-8.5.1.dmg",
+  "dmgSize": 9266918,
   "news": [
+    {
+      "version": "8.5.1",
+      "date": "2026-12-29",
+      "title": "A steadier Claude light",
+      "items": [
+        "The orange light stays on the whole time Claude works, also while you're looking at Claude, and no longer jumps when you switch apps.",
+        "Boolight: moving the mouse no longer drags the selection down the list. Use the arrow keys, or just click."
+      ]
+    },
     {
       "version": "8.5",
       "date": "2026-12-29",
