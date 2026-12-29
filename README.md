@@ -33,6 +33,14 @@ Az elérhetőségek (e-mail, telefon, LinkedIn, helyszín) `data-nosnippet` jel�
   kézzel is váltható, és a böngésző megjegyzi (`src/lib/theme.ts`)
 - **Szekciók:** `src/components/`
 
+## Bootler
+
+- **Szekció a főoldalon:** `src/components/Bootler.tsx`, szövegei: `src/lib/content.ts` (`bootler`)
+- **Útmutató:** külön oldal a `/bootler/` címen (`bootler/index.html`), tartalma: `src/bootler/lessons.ts`
+- **Új verzió:** a Bootler projektben a `Tools/kiadas.sh <ennek a repónak a mappája>` teszi ide az aláírt zipet, a DMG-t,
+  a `public/bootler/update.json` fájlt (ezt nézik a telepített appok) és a `src/lib/bootlerRelease.ts`-t.
+  Az újdonságok magyar szövege: `src/bootler/news.ts`. Élesítés után a telepített Bootlerek maguktól észreveszik.
+
 ## Animációk
 
 Betöltőképernyő (munkamenetenként egyszer), magától kirajzolódó kijelölőkeret a portré körül

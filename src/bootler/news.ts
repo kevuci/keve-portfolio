@@ -1,0 +1,20 @@
+/** Hungarian version of the release notes; the English ones come with every release in bootlerRelease.ts. */
+export const hu: Record<string, { title: string; items: string[] }> = {
+  '8.5': {
+    title: 'Frissítések és búcsú az appoktól',
+    items: [
+      'A Bootler frissíti magát. A notch szól, és előbb elolvashatod az újdonságokat, csak aztán mondasz igent.',
+      'Uninstall: egy app törlése az összes fájljával együtt, a Boolightból vagy a beállításokból. Minden a Kukába kerül, és egy kattintással visszatehető.',
+      'News a beállításokban: minden verzió újdonsága egy helyen.',
+      'A gyorsgombok Mac- vagy Windows-billentyűzet szerint is látszhatnak.',
+    ],
+  },
+  '8.3': {
+    title: 'Bárki használhatja',
+    items: [
+      'Üdvözlő, ahol kiválasztod, mit csináljon a Bootler.',
+      'Saját Claude- vagy OpenAI-kulcs az AI-hoz, titkosítva a Maceden.',
+      'A saját nyelved és pénznemed a fordításhoz, a diktáláshoz és a kimásolt árakhoz.',
+    ],
+  },
+}

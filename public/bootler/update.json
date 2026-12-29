@@ -1,0 +1,30 @@
+{
+  "version": "8.5",
+  "url": "https://www.tothkevemate.com/bootler/Bootler-8.5.zip",
+  "signature": "YNuvd76s4TfMWDl0STILcabq6T3CauOSNbsXQq/M7Klizoj/bzN3yukWVqWrwnr9fBGYbyVKYdPKNyNhnO4XBw==",
+  "size": 8583493,
+  "minSystem": "27.0",
+  "news": [
+    {
+      "version": "8.5",
+      "date": "2026-12-29",
+      "title": "Updates, and saying goodbye to apps",
+      "items": [
+        "Bootler can update itself. The notch tells you, and you read what's new before you say yes.",
+        "Uninstall: delete an app with all of its files, from Boolight or from Settings. Everything goes to the Trash, and one click puts it back.",
+        "News, in Settings: every version's changes in one place.",
+        "Shortcuts can be shown for a Mac or a Windows keyboard."
+      ]
+    },
+    {
+      "version": "8.3",
+      "date": "2026-12-29",
+      "title": "Ready for everyone",
+      "items": [
+        "A welcome that lets you pick what Bootler does.",
+        "Your own Claude or OpenAI key for the AI, stored encrypted on your Mac.",
+        "Your language and currency for translations, dictation and copied prices."
+      ]
+    }
+  ]
+}
