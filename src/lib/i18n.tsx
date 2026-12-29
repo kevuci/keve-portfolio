@@ -14,13 +14,14 @@ function initialLang(): Lang {
   return navigator.language?.toLowerCase().startsWith('hu') ? 'hu' : 'en'
 }
 
-export function LangProvider({ children }: { children: ReactNode }) {
+/** `title` replaces the portfolio's own page title, for pages like the Bootler guide. */
+export function LangProvider({ children, title }: { children: ReactNode; title?: Record<Lang, string> }) {
   const [lang, setLangState] = useState<Lang>(initialLang)
 
   useEffect(() => {
     document.documentElement.lang = lang
-    document.title = content[lang].meta.title
-  }, [lang])
+    document.title = title?.[lang] ?? content[lang].meta.title
+  }, [lang, title])
 
   const setLang = (l: Lang) => {
     setLangState(l)

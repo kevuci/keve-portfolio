@@ -1,7 +1,7 @@
 export type Lang = 'hu' | 'en'
-export type SectionId = 'about' | 'service' | 'experience' | 'skills' | 'projects' | 'nashor' | 'education' | 'contact'
+export type SectionId = 'about' | 'service' | 'experience' | 'skills' | 'projects' | 'nashor' | 'bootler' | 'education' | 'contact'
 
-export const sectionIds: SectionId[] = ['about', 'service', 'experience', 'skills', 'projects', 'nashor', 'education', 'contact']
+export const sectionIds: SectionId[] = ['about', 'service', 'experience', 'skills', 'projects', 'nashor', 'bootler', 'education', 'contact']
 
 export const contact = {
   email: 'toth.keve.mate@gmail.com',
@@ -26,6 +26,7 @@ const en = {
     skills: 'Skills',
     projects: 'Projects',
     nashor: 'Nashor.gg',
+    bootler: 'Bootler',
     education: 'Education',
     contact: 'Contact',
     menu: 'Menu',
@@ -300,6 +301,46 @@ const en = {
     disclaimer:
       'Nashor.gg isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Nashor.gg was created under Riot Games’ “Legal Jibber Jabber” policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.',
   },
+  bootler: {
+    label: 'Bootler',
+    title: 'A little butler for your Mac.',
+    intro: 'My own macOS app, written in Swift. One search bar for everything, a notch that tells you what matters, and Boo, a ghost who looks after it all.',
+    video: { play: 'Play the demo video', label: 'Bootler demo video, 56 seconds, no sound', note: 'Bootler in 56 seconds, without sound. The data in it is made up.' },
+    tabs: [
+      { id: 'boolight', label: 'Boolight', alt: 'Boolight, the search bar: typing “cal” finds Calendar, Calculator and an event' },
+      { id: 'ai', label: 'AI chat', alt: 'The AI chat planning a three-day trip to Budapest' },
+      { id: 'clipboard', label: 'Clipboard', alt: 'Clipboard history with texts, a link and colors' },
+      { id: 'uninstall', label: 'Uninstall', alt: 'The Uninstall page listing every file that belongs to an app, with sizes' },
+      { id: 'shortcuts', label: 'Shortcuts', alt: 'The Shortcuts page with every key combination' },
+      { id: 'boo', label: 'Boo', alt: 'The settings for Boo: how often he appears and what he wears' },
+    ],
+    shotNote: 'The app itself is in English. The data in the pictures is made up.',
+    newsTitle: 'New in',
+    version: 'Version',
+    download: 'Download for Mac',
+    guide: 'Read the full guide',
+    needs: 'macOS 27, Apple chip (M1 or newer)',
+    updates: 'Tells you when there’s a new version, and shows what’s new before you say yes. It can also update by itself, or not at all.',
+    privacy: 'No account. Your clipboard, notes and chats are encrypted and stay on your Mac.',
+    ai: 'AI is optional, with your own Claude or OpenAI key. Everything else works without it.',
+    installTitle: 'Installing',
+    steps: [
+      'Open the downloaded file and drag Bootler onto the Applications folder.',
+      'Open it from Applications. macOS can’t check the developer, because the app isn’t sold through Apple. Click Done.',
+      'In System Settings, open Privacy & Security, scroll down and click Open Anyway next to Bootler. You only do this once.',
+      'Boo takes you through the rest: what to turn on, and two permissions.',
+    ],
+    features: [
+      { icon: 'search', title: 'Boolight', text: 'Apps, files, sums, money, translations, reminders and your Mac’s settings, all from one search bar.' },
+      { icon: 'ai', title: 'AI where you type', text: 'Chat, fix your spelling in any app, translate, or show it your screen. It picks the model that fits the question.' },
+      { icon: 'clipboard', title: 'Clipboard history', text: 'Everything you copied, searchable, even the text in pictures. Copy text straight from a video, too.' },
+      { icon: 'windows', title: 'Windows', text: 'Snap them with the keyboard, switch with live pictures, and save whole layouts by name.' },
+      { icon: 'notch', title: 'A notch that helps', text: 'Music, volume, battery, downloads and your next event. On a screen without a notch it comes out of the top edge.' },
+      { icon: 'trash', title: 'Clean uninstalls', text: 'Deletes an app with all of its files. You see everything first, and it goes to the Trash, so you can undo it.' },
+      { icon: 'keys', title: 'Keys for everything', text: 'Every shortcut in one list, for Mac and Windows keyboards, and you can add your own.' },
+      { icon: 'ghost', title: 'Boo', text: 'Costumes for your apps, rare ones to collect, and tricks on the lock screen. Or switch him off, and the rest still works.' },
+    ],
+  },
   education: {
     label: 'Education',
     title: 'Education and continuous learning.',
@@ -357,6 +398,7 @@ const hu: Dict = {
     skills: 'Készségek',
     projects: 'Projektek',
     nashor: 'Nashor.gg',
+    bootler: 'Bootler',
     education: 'Tanulmányok',
     contact: 'Kapcsolat',
     menu: 'Menü',
@@ -622,6 +664,46 @@ const hu: Dict = {
     ],
     disclaimer:
       'Nashor.gg isn’t endorsed by Riot Games and doesn’t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. Nashor.gg was created under Riot Games’ “Legal Jibber Jabber” policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.',
+  },
+  bootler: {
+    label: 'Bootler',
+    title: 'Egy kis komornyik a Macedre.',
+    intro: 'Saját macOS app, Swiftben írva. Egyetlen kereső mindenre, egy notch, ami szól, ha fontos, és Boo, a szellem, aki mindenre figyel.',
+    video: { play: 'A bemutató videó lejátszása', label: 'A Bootler bemutató videója, 56 másodperc, hang nélkül', note: 'A Bootler 56 másodpercben, hang nélkül. A benne lévő adatok kitaláltak.' },
+    tabs: [
+      { id: 'boolight', label: 'Boolight', alt: 'A Boolight kereső: a „cal” beírására megtalálja a naptárt, a számológépet és egy programot' },
+      { id: 'ai', label: 'AI-chat', alt: 'Az AI-chat háromnapos budapesti utat tervez' },
+      { id: 'clipboard', label: 'Vágólap', alt: 'Vágólap-előzmények szövegekkel, egy linkkel és színekkel' },
+      { id: 'uninstall', label: 'Apptörlés', alt: 'Az Uninstall oldal egy app összes fájljával és azok méretével' },
+      { id: 'shortcuts', label: 'Gyorsgombok', alt: 'A Shortcuts oldal az összes billentyűparanccsal' },
+      { id: 'boo', label: 'Boo', alt: 'Boo beállításai: milyen gyakran jöjjön elő, és mit viseljen' },
+    ],
+    shotNote: 'Maga az app angol nyelvű. A képeken lévő adatok kitaláltak.',
+    newsTitle: 'Újdonságok:',
+    version: 'Verzió:',
+    download: 'Letöltés Macre',
+    guide: 'A teljes útmutató',
+    needs: 'macOS 27, Apple chip (M1 vagy újabb)',
+    updates: 'Szól, ha van új verzió, és megmutatja az újdonságokat, mielőtt igent mondasz. Magától is frissülhet, vagy akár egyáltalán nem.',
+    privacy: 'Nem kell fiók. A vágólapod, a jegyzeteid és a chatjeid titkosítva a Maceden maradnak.',
+    ai: 'Az AI nem kötelező, saját Claude- vagy OpenAI-kulccsal megy. Minden más nélküle is működik.',
+    installTitle: 'Telepítés',
+    steps: [
+      'Nyisd meg a letöltött fájlt, és húzd a Bootlert az Alkalmazások mappára.',
+      'Nyisd meg onnan. A macOS nem tudja ellenőrizni a fejlesztőt, mert az app nem az Apple-nél kapható. Kattints a Kész gombra.',
+      'A Rendszerbeállításokban nyisd meg az Adatvédelem és biztonság részt, görgess le, és a Bootler mellett kattints a Megnyitás mindenképp gombra. Ezt csak egyszer kell.',
+      'A többin Boo végigvezet: mit kapcsoljon be, és két engedély.',
+    ],
+    features: [
+      { icon: 'search', title: 'Boolight', text: 'Appok, fájlok, számolás, árfolyam, fordítás, emlékeztetők és a Mac beállításai egyetlen keresőből.' },
+      { icon: 'ai', title: 'AI ott, ahol írsz', text: 'Chat, helyesírás-javítás bármelyik appban, fordítás, vagy mutasd meg neki a képernyődet. A kérdéshez illő modellt választja.' },
+      { icon: 'clipboard', title: 'Vágólap-előzmények', text: 'Minden, amit kimásoltál, kereshetően, a képeken lévő szöveggel együtt. Akár egy videóról is kimásolhatod a szöveget.' },
+      { icon: 'windows', title: 'Ablakok', text: 'Rendezd őket billentyűzettel, válts köztük élő képekkel, és ments el egész elrendezéseket név szerint.' },
+      { icon: 'notch', title: 'Hasznos notch', text: 'Zene, hangerő, akku, letöltések és a következő programod. Notch nélküli képernyőn a felső szélről jön elő.' },
+      { icon: 'trash', title: 'Tiszta apptörlés', text: 'Az összes fájljával együtt töröl egy appot. Előbb mindent megmutat, és a Kukába teszi, így visszavonható.' },
+      { icon: 'keys', title: 'Gyorsgomb mindenre', text: 'Minden billentyűparancs egy listában, Mac- és Windows-billentyűzethez is, és sajátokat is felvehetsz.' },
+      { icon: 'ghost', title: 'Boo', text: 'Jelmezek az appjaidhoz, ritka, gyűjthető darabok és mutatványok a zárolt képernyőn. Ki is kapcsolhatod, a többi nélküle is megy.' },
+    ],
   },
   education: {
     label: 'Tanulmányok',

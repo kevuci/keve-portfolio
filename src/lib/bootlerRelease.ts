@@ -1,0 +1,29 @@
+// A Bootler Tools/kiadas.sh írja minden kiadásnál, kézzel ne szerkeszd.
+export default {
+  "version": "8.5",
+  "dmg": "Bootler-8.5.dmg",
+  "dmgSize": 9261245,
+  "news": [
+    {
+      "version": "8.5",
+      "date": "2026-12-29",
+      "title": "Updates, and saying goodbye to apps",
+      "items": [
+        "Bootler can update itself. The notch tells you, and you read what's new before you say yes.",
+        "Uninstall: delete an app with all of its files, from Boolight or from Settings. Everything goes to the Trash, and one click puts it back.",
+        "News, in Settings: every version's changes in one place.",
+        "Shortcuts can be shown for a Mac or a Windows keyboard."
+      ]
+    },
+    {
+      "version": "8.3",
+      "date": "2026-12-29",
+      "title": "Ready for everyone",
+      "items": [
+        "A welcome that lets you pick what Bootler does.",
+        "Your own Claude or OpenAI key for the AI, stored encrypted on your Mac.",
+        "Your language and currency for translations, dictation and copied prices."
+      ]
+    }
+  ]
+}
