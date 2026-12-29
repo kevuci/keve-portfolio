@@ -1,10 +1,19 @@
 {
-  "version": "8.5",
-  "url": "https://www.tothkevemate.com/bootler/Bootler-8.5.zip",
-  "signature": "YNuvd76s4TfMWDl0STILcabq6T3CauOSNbsXQq/M7Klizoj/bzN3yukWVqWrwnr9fBGYbyVKYdPKNyNhnO4XBw==",
-  "size": 8583493,
+  "version": "8.5.1",
+  "url": "https://www.tothkevemate.com/bootler/Bootler-8.5.1.zip",
+  "signature": "EwVDuUW8/NJGxpQwgM+pwF0VBcvJOOEV/ESJrknJvrOw7bbYDTmtJ1kzl2Des5WqFxKsUlG5NtAT70FBGjHoDA==",
+  "size": 8587816,
   "minSystem": "27.0",
   "news": [
+    {
+      "version": "8.5.1",
+      "date": "2026-12-29",
+      "title": "A steadier Claude light",
+      "items": [
+        "The orange light stays on the whole time Claude works, also while you're looking at Claude, and no longer jumps when you switch apps.",
+        "Boolight: moving the mouse no longer drags the selection down the list. Use the arrow keys, or just click."
+      ]
+    },
     {
       "version": "8.5",
       "date": "2026-12-29",
