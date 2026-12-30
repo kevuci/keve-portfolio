@@ -1,8 +1,8 @@
 {
   "version": "9.3",
   "url": "https://www.tothkevemate.com/bootler/Bootler-9.3.zip",
-  "signature": "Bnx0m8BUdLh1Ba4ztZg1REuMZ0KfH+lxJcme81PD9137cfcfX1phJlwyWbiiM+Aq9JStWNkIztH5/xQID7TQAA==",
-  "size": 9194110,
+  "signature": "EeC/KTH1t21SoL9o1ejiIlG/FPKzmiK5zWdkL5HM11ANxpnp6j0E/RMJXqYl5LUzWI26GebuHRoTA2MG9x4yCg==",
+  "size": 9207995,
   "minSystem": "27.0",
   "news": [
     {
@@ -13,7 +13,8 @@
         "Drag a file, picture, link or text to the notch, or to the top middle of a monitor, and it waits there while you switch apps.",
         "Open the notch panel and drag it out where you need it, one by one or all at once. The original file never moves.",
         "Turn it off in Settings, Helpers, Shelf.",
-        "Files dragged into a Boolight chat now arrive there, not in the app behind it."
+        "Files dragged into a Boolight chat now arrive there, not in the app behind it.",
+        "The weather widget keeps your last place when macOS can't find you for a moment, instead of asking for permission."
       ]
     },
     {

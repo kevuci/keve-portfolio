@@ -7,6 +7,7 @@ export const hu: Record<string, { title: string; items: string[] }> = {
       'Nyisd meg a notch-panelt, és húzd ki, ahova kell, egyesével vagy egyszerre az összeset. Az eredeti fájl a helyén marad.',
       'A Settings › Helpers › Shelf kapcsolóval kikapcsolhatod.',
       'A Boolight beszélgetésébe húzott fájl már oda érkezik, nem a mögötte lévő appba.',
+      'Az időjárás-widget megtartja az utolsó ismert helyedet, ha a macOS épp nem talál, és nem kér feleslegesen engedélyt.',
     ],
   },
   '9.2': {
