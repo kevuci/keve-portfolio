@@ -1,5 +1,25 @@
 /** Hungarian version of the release notes; the English ones come with every release in bootlerRelease.ts. */
 export const hu: Record<string, { title: string; items: string[] }> = {
+  '9.0': {
+    title: '150 skin és egy élénkebb Boo',
+    items: [
+      'Már 150 skint gyűjthetsz, három szinten. Van, ami csak éjjel, télen, hétvégén vagy zene közben jön elő.',
+      'A skin és az appos jelmez együtt megy: az arany Boo kódolós szemüveget visel, a panda fejhallgatót kap.',
+      'Üres asztalon és a zárolt képernyőn Boo a képernyő alján sétál, nagyobban és árnyékkal.',
+      'A Boolight sarkában ülő Boo a mutatót figyeli, felé dől, és néha megszólal. A Settings › Boo › In Boolight résznél választhatod ki, mit viseljen.',
+      'Amíg nyitva van a Boolight, Boo nem jön elő sem a notchnál, sem az asztalon.',
+    ],
+  },
+  '8.6.3': {
+    title: 'Álmosabb, beszédesebb Boo',
+    items: [
+      'Csendes órák: a Settings › General résznél beállíthatod, mettől meddig tartsanak.',
+      'A csendes órák alatt Boo hálósipkát visel, és néha ásít.',
+      'Boo néha megszólal: köszön, tippet ad, vagy szól, hogy ideje aludni. Kikapcsolhatod.',
+      'Amíg a Ne zavarjanak mód be van kapcsolva, Boo sehol nem jelenik meg.',
+      'A Boo Wears új választása az Apps: csak a sima Boo és az appos jelmezek, gyűjtött skin nélkül.',
+    ],
+  },
   '8.6.2': {
     title: 'Sima jelzések, zene a panelben',
     items: [
