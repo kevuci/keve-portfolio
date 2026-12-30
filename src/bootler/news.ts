@@ -1,5 +1,14 @@
 /** Hungarian version of the release notes; the English ones come with every release in bootlerRelease.ts. */
 export const hu: Record<string, { title: string; items: string[] }> = {
+  '9.3': {
+    title: 'A Polc',
+    items: [
+      'Húzz egy fájlt, képet, linket vagy szöveget a notchhoz, illetve a monitor tetejének közepéhez, és ott megvár, amíg appot váltasz.',
+      'Nyisd meg a notch-panelt, és húzd ki, ahova kell, egyesével vagy egyszerre az összeset. Az eredeti fájl a helyén marad.',
+      'A Settings › Helpers › Shelf kapcsolóval kikapcsolhatod.',
+      'A Boolight beszélgetésébe húzott fájl már oda érkezik, nem a mögötte lévő appba.',
+    ],
+  },
   '9.2': {
     title: 'Minden skinnek saját műsora van',
     items: [
