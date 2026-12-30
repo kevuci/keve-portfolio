@@ -102,10 +102,11 @@ export const groups: Group[] = [
     t: ['Boo', 'Boo'],
     items: [
       { t: ['How much Boo?', 'Mennyi Boo?'], x: ['Off, quiet or lively. Everything else works without him. During a game he never shows up.', 'Kikapcsolva, visszafogottan vagy elevenen. Minden más nélküle is működik. Játék közben soha nem jön elő.'] },
-      { t: ['Costumes and album', 'Jelmezek és album'], x: ['Boo dresses for the app you have just started. Click a rare costume before he hides to catch it, then pick which one he wears in the Album.', 'Boo az épp elindított apphoz öltözik. A ritka jelmezre kattints, mielőtt elbújik, így begyűjtöd, és az Albumban kiválaszthatod, melyiket viselje.'] },
+      { t: ['Costumes and album', 'Jelmezek és album'], x: ['Boo dresses for the app you have just started. There are also 150 skins in three tiers, common, rare and legendary, and some only come at night, in winter or while music plays. Click one before he hides to catch it, then pick which one he wears in the Album.', 'Boo az épp elindított apphoz öltözik. Ezen felül 150 skin van három szinten: gyakori, ritka és legendás, és van, ami csak éjjel, télen vagy zene közben jön elő. Kattints rá, mielőtt elbújik, így begyűjtöd, és az Albumban kiválaszthatod, melyiket viselje.'] },
+      { t: ['In Boolight', 'A Boolightban'], x: ['Boo sits in the corner of the search, watches your pointer and sometimes talks. While it is open he does not appear anywhere else.', 'Boo a kereső sarkában ül, a mutatót figyeli, és néha megszólal. Amíg nyitva van, máshol nem jön elő.'] },
       { t: ['On the lock screen', 'A zárolt képernyőn'], x: ['He skates, camps and plays ping-pong while the Mac is locked. Private things never show there.', 'Gördeszkázik, kempingezik és pingpongozik, amíg a Mac zárolva van. Személyes dolog ott soha nem látszik.'] },
       { t: ['Lock with a sign', 'Zárolás táblával'], x: ['Boo holds up when you will be back, or your own message.', 'Boo táblán mutatja, mikor jössz vissza, vagy a saját üzenetedet.'] },
-      { t: ['Quiet hours', 'Csendes órák'], x: ['From 11 PM to 7 AM notices are smaller and dimmer, and Boo wears a nightcap.', 'Este 11 és reggel 7 között a jelzések kisebbek és halványabbak, Boo pedig hálósapkát visel.'] },
+      { t: ['Quiet hours', 'Csendes órák'], x: ['From 11 PM to 7 AM notices are smaller and dimmer, and Boo wears a nightcap. You can change the hours in Settings.', 'Este 11 és reggel 7 között a jelzések kisebbek és halványabbak, Boo pedig hálósipkát visel. Az idősávot a Settingsben átállíthatod.'] },
     ],
   },
 ]

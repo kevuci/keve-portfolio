@@ -1,9 +1,33 @@
 // A Bootler Tools/kiadas.sh írja minden kiadásnál, kézzel ne szerkeszd.
 export default {
-  "version": "8.6.2",
-  "dmg": "Bootler-8.6.2.dmg",
-  "dmgSize": 9432323,
+  "version": "9.0",
+  "dmg": "Bootler-9.0.dmg",
+  "dmgSize": 9539265,
   "news": [
+    {
+      "version": "9.0",
+      "date": "2026-12-30",
+      "title": "150 skins and a livelier Boo",
+      "items": [
+        "There are 150 skins to catch now, in three tiers. Some only come at night, in winter, on weekends or while music plays.",
+        "A skin and an app costume go together: gold Boo wears the coder glasses, the panda gets the headphones.",
+        "On the empty desktop and the lock screen Boo walks along the bottom of the screen, bigger and with a shadow.",
+        "Boo in the corner of Boolight watches your pointer, leans toward it and sometimes talks. Choose what he wears in Settings, Boo, In Boolight.",
+        "While Boolight is open, Boo stays away from the notch and the desktop."
+      ]
+    },
+    {
+      "version": "8.6.3",
+      "date": "2026-12-30",
+      "title": "A sleepier, chattier Boo",
+      "items": [
+        "Quiet Hours: choose when they start and end, in Settings, General.",
+        "Boo wears a nightcap and yawns while Quiet Hours are on.",
+        "Boo talks now and then: a hello, a tip, or that it's time for bed. You can turn it off.",
+        "Boo stays away completely while Do Not Disturb is on.",
+        "Boo Wears has a new choice, Apps: plain Boo and app costumes, without collected skins."
+      ]
+    },
     {
       "version": "8.6.2",
       "date": "2026-12-29",
