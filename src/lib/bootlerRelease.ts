@@ -1,9 +1,38 @@
 // A Bootler Tools/kiadas.sh írja minden kiadásnál, kézzel ne szerkeszd.
 export default {
-  "version": "8.5.3",
-  "dmg": "Bootler-8.5.3.dmg",
-  "dmgSize": 9293095,
+  "version": "8.6.2",
+  "dmg": "Bootler-8.6.2.dmg",
+  "dmgSize": 9432323,
   "news": [
+    {
+      "version": "8.6.2",
+      "date": "2026-12-29",
+      "title": "Better typing fixes",
+      "items": [
+        "Fix What I Typed puts back missing Hungarian accents and catches more mistakes, without swapping your words.",
+        "The notch panel has music controls now: previous, play or pause, next and the volume.",
+        "Notices and Boo keep moving smoothly while you swipe between full-screen apps, with no bright frame around them.",
+        "The light that shows Claude is working keeps moving when the menu bar opens."
+      ]
+    },
+    {
+      "version": "8.6.1",
+      "date": "2026-12-29",
+      "title": "Pairing at the notch",
+      "items": [
+        "Remote Control: the pairing code is in the notch panel now, next to Wi-Fi sharing.",
+        "Remote Control also works away from home if your Mac and iPhone both have Tailscale."
+      ]
+    },
+    {
+      "version": "8.6",
+      "date": "2026-12-29",
+      "title": "Your Mac, from your iPhone",
+      "items": [
+        "Remote Control: see and control this Mac from Bootler on your iPhone, on the same network. It's off until you turn it on in Settings, Helpers. The iPhone app isn't available for download yet.",
+        "The connection is encrypted with a code only your iPhone knows. The notch tells you whenever it connects or leaves."
+      ]
+    },
     {
       "version": "8.5.3",
       "date": "2026-12-29",
