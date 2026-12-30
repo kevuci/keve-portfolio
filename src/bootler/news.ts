@@ -1,5 +1,28 @@
 /** Hungarian version of the release notes; the English ones come with every release in bootlerRelease.ts. */
 export const hu: Record<string, { title: string; items: string[] }> = {
+  '8.6.2': {
+    title: 'Sima jelzések, zene a panelben',
+    items: [
+      'A jelzések és Boo akkor is simán mozognak, amikor teljes képernyős appok között lapozol, és nem marad körülöttük világos keret.',
+      'A notch-panelben zenevezérlő van: előző, lejátszás vagy szünet, következő és hangerő.',
+      'A helyesírás-javítás visszateszi a hiányzó magyar ékezeteket, több hibát vesz észre, és nem cseréli le a szavaidat.',
+      'A Claude munkáját jelző fény a menüsor nyitásakor sem áll meg.',
+    ],
+  },
+  '8.6.1': {
+    title: 'Párosítás a notchnál',
+    items: [
+      'Távirányítás: a párosítókód már a notch-panelben van, a Wi-Fi-megosztás mellett.',
+      'Otthonról távol is működik, ha a Maceden és az iPhone-odon is fut a Tailscale.',
+    ],
+  },
+  '8.6': {
+    title: 'A Maced az iPhone-odról',
+    items: [
+      'Távirányítás: a Bootlerrel az iPhone-odról láthatod és irányíthatod ezt a Macet, ugyanazon a hálózaton. Alapból ki van kapcsolva, a beállításokban a Helpers résznél kapcsolhatod be. Az iPhone-app egyelőre nem tölthető le.',
+      'A kapcsolat titkosított, a kódját csak az iPhone-od ismeri. A notch mindig szól, ha csatlakozik vagy lecsatlakozik.',
+    ],
+  },
   '8.5.3': {
     title: 'Szöveg táblázatból és apró betűből',
     items: [
