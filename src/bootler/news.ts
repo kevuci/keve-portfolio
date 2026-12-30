@@ -1,5 +1,14 @@
 /** Hungarian version of the release notes; the English ones come with every release in bootlerRelease.ts. */
 export const hu: Record<string, { title: string; items: string[] }> = {
+  '9.2': {
+    title: 'Minden skinnek saját műsora van',
+    items: [
+      'Mind a 150 skinnek saját jelenetei vannak az üres asztalon és a zárolt képernyőn, összesen 301. A Settings › Boo › Boo Wears résznél válaszd a Randomot vagy a My Skint, vagy nyomd meg a Play gombot.',
+      'A Bootler sokkal kevesebbet dolgozik a háttérben, amíg nem mozdítod az egeret.',
+      'Save Battery: akkun Boo kb. feleannyiszor jön elő. A Settings › Boo résznél kikapcsolhatod.',
+      'Az asztali és a zárolt képernyős jelenetekben a skin a saját kalapját és szemüvegét hordja, és leteszi, ami a kezében van, ha kell a keze.',
+    ],
+  },
   '9.0': {
     title: '150 skin és egy élénkebb Boo',
     items: [

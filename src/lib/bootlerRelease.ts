@@ -1,9 +1,20 @@
 // A Bootler Tools/kiadas.sh írja minden kiadásnál, kézzel ne szerkeszd.
 export default {
-  "version": "9.0",
-  "dmg": "Bootler-9.0.dmg",
-  "dmgSize": 9539265,
+  "version": "9.2",
+  "dmg": "Bootler-9.2.dmg",
+  "dmgSize": 9861674,
   "news": [
+    {
+      "version": "9.2",
+      "date": "2026-12-30",
+      "title": "Every skin has its own show",
+      "items": [
+        "All 150 skins have scenes of their own on the empty desktop and the lock screen, 301 in total. Set Boo Wears to Random or My Skin to see them, or press Play in Settings, Boo.",
+        "Bootler does much less in the background while you're not moving the mouse.",
+        "Save Battery: unplugged, Boo visits about half as often. Turn it off in Settings, Boo.",
+        "In desktop and lock screen scenes a skin keeps its own hat and glasses, and puts down what it holds when Boo needs his hands."
+      ]
+    },
     {
       "version": "9.0",
       "date": "2026-12-30",
