@@ -1,9 +1,21 @@
 // A Bootler Tools/kiadas.sh írja minden kiadásnál, kézzel ne szerkeszd.
 export default {
-  "version": "9.2",
-  "dmg": "Bootler-9.2.dmg",
-  "dmgSize": 9861674,
+  "version": "9.3",
+  "dmg": "Bootler-9.3.dmg",
+  "dmgSize": 9957743,
   "news": [
+    {
+      "version": "9.3",
+      "date": "2026-12-30",
+      "title": "The Shelf",
+      "items": [
+        "Drag a file, picture, link or text to the notch, or to the top middle of a monitor, and it waits there while you switch apps.",
+        "Open the notch panel and drag it out where you need it, one by one or all at once. The original file never moves.",
+        "Turn it off in Settings, Helpers, Shelf.",
+        "Files dragged into a Boolight chat now arrive there, not in the app behind it.",
+        "The weather widget keeps your last place when macOS can't find you for a moment, instead of asking for permission."
+      ]
+    },
     {
       "version": "9.2",
       "date": "2026-12-30",
