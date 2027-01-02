@@ -1,10 +1,18 @@
 {
-  "version": "9.3",
-  "url": "https://www.tothkevemate.com/bootler/Bootler-9.3.zip",
-  "signature": "EeC/KTH1t21SoL9o1ejiIlG/FPKzmiK5zWdkL5HM11ANxpnp6j0E/RMJXqYl5LUzWI26GebuHRoTA2MG9x4yCg==",
-  "size": 9207995,
+  "version": "9.3.1",
+  "url": "https://www.tothkevemate.com/bootler/Bootler-9.3.1.zip",
+  "signature": "outb8ODj5jwKUJT3dBdAyz+kbOO3zBQk79LUDHwjcADQy5sHe8sfEs5VLCMgM/+fxqOXSzbuJVNpCYlAXr8iAQ==",
+  "size": 9212239,
   "minSystem": "27.0",
   "news": [
+    {
+      "version": "9.3.1",
+      "date": "2027-01-02",
+      "title": "Easier sign-in",
+      "items": [
+        "When Claude or ChatGPT is signed out, the chat now shows a Sign In button, and your question goes through once you're back in."
+      ]
+    },
     {
       "version": "9.3",
       "date": "2026-12-30",
