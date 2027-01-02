@@ -1,5 +1,9 @@
 /** Hungarian version of the release notes; the English ones come with every release in bootlerRelease.ts. */
 export const hu: Record<string, { title: string; items: string[] }> = {
+  '9.3.1': {
+    title: 'Egyszerűbb belépés',
+    items: ['Ha a Claude vagy a ChatGPT kijelentkezett, a chatben megjelenik egy Sign In gomb, és belépés után a kérdésed magától elindul.'],
+  },
   '9.3': {
     title: 'A Polc',
     items: [

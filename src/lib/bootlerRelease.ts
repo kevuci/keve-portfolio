@@ -1,9 +1,17 @@
 // A Bootler Tools/kiadas.sh írja minden kiadásnál, kézzel ne szerkeszd.
 export default {
-  "version": "9.3",
-  "dmg": "Bootler-9.3.dmg",
-  "dmgSize": 9957743,
+  "version": "9.3.1",
+  "dmg": "Bootler-9.3.1.dmg",
+  "dmgSize": 9966695,
   "news": [
+    {
+      "version": "9.3.1",
+      "date": "2027-01-02",
+      "title": "Easier sign-in",
+      "items": [
+        "When Claude or ChatGPT is signed out, the chat now shows a Sign In button, and your question goes through once you're back in."
+      ]
+    },
     {
       "version": "9.3",
       "date": "2026-12-30",
